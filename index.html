@@ -559,16 +559,30 @@ a{color:inherit}
 #g-best.new{animation:newbest 1s ease}
 @keyframes newbest{0%{color:var(--gold);transform:scale(1.35)}100%{color:inherit;transform:none}}
 #g-best{display:inline-block;transform-origin:left bottom}
-#mascot{position:fixed;left:0;top:0;z-index:15;width:48px;height:64px;pointer-events:none;will-change:transform}
-#mascot[hidden]{display:none}
-#m-sprite{display:block;width:48px;height:64px;image-rendering:pixelated;pointer-events:auto;cursor:pointer;filter:drop-shadow(0 0 1px rgba(234,227,209,.75))}
-#m-ball{position:absolute;left:44px;bottom:-2px;width:21px;height:21px;image-rendering:pixelated}
-.m-bubble{position:absolute;left:50%;bottom:72px;transform:translateX(-50%) translateY(6px);white-space:nowrap;font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;background:var(--paper);color:var(--ink);border:1px solid var(--ink);padding:7px 9px;opacity:0;transition:opacity .2s,transform .2s}
-.m-bubble.on{opacity:1;transform:translateX(-50%)}
-#m-sprite,#m-ball{transition:transform .35s cubic-bezier(.5,0,.8,.4)}
-#mascot.ko #m-sprite{transform:rotate(90deg) translate(20px,-4px);cursor:default}
-#mascot.ko #m-ball{transform:translateX(26px) rotate(220deg)!important}
-#mascot.ko .m-bubble{bottom:44px}
+/* Brunito: one small pixel footballer standing on the line at the top of each section. They are part of the page, so they never move when you scroll. */
+.folio{position:relative}
+.brunito{position:absolute;top:-65px;right:calc(max(0px,(100% - 1180px)/2) + clamp(18px,4vw,48px));width:48px;height:64px;z-index:2}
+.brunito.sit{top:-49px}
+.no-brunito .brunito{display:none}
+.b-body{position:relative;width:48px;height:64px}
+.brunito.flip .b-body{transform:scaleX(-1)}
+.b-sprite{display:block;width:48px;height:64px;image-rendering:pixelated;cursor:pointer;filter:drop-shadow(0 0 1px rgba(234,227,209,.75));transition:transform .35s cubic-bezier(.5,0,.8,.4)}
+.b-ball{position:absolute;left:-19px;bottom:-2px;width:21px;height:21px;image-rendering:pixelated;transition:transform .35s cubic-bezier(.5,0,.8,.4)}
+.brunito.sit .b-ball{bottom:14px}
+.brunito.juggle .b-ball{left:-6px;animation:b-juggle .85s ease-in-out infinite}
+.brunito.hop .b-sprite{animation:b-hop .55s ease-out}
+.brunito.hop .b-ball{animation:b-hopball .55s ease-out}
+.brunito.ko .b-sprite{transform:rotate(90deg) translate(20px,-4px);cursor:default;animation:none}
+.brunito.ko .b-ball{transform:translateX(-24px) rotate(-220deg);animation:none}
+.brunito.sit.ko{top:-65px}
+.brunito.sit.ko .b-ball{bottom:-2px}
+@keyframes b-juggle{0%,100%{transform:translateY(0)}50%{transform:translateY(-40px)}}
+@keyframes b-hop{50%{transform:translateY(-30px)}}
+@keyframes b-hopball{50%{transform:translateY(-52px)}}
+.b-bubble{position:absolute;left:50%;bottom:72px;transform:translateX(-50%) translateY(6px);white-space:nowrap;font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;background:var(--paper);color:var(--ink);border:1px solid var(--ink);padding:7px 9px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.b-bubble.on{opacity:1;transform:translateX(-50%)}
+.brunito.ko .b-bubble{bottom:44px}
+@media (max-width:520px){.b-bubble{left:auto;right:0;transform:translateY(6px)}.b-bubble.on{transform:none}}
 .m-toggle{background:none;border:0;padding:0;color:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
 .m-toggle:hover{color:var(--gold-text)}
 .lightbox{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:clamp(16px,4vw,48px);background:#0B0D13FA}
@@ -645,15 +659,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     </form>
   </div>
 </section>
-<div id="mascot" aria-hidden="true" hidden>
-  <div class="m-bubble" id="m-bubble"></div>
-  <canvas id="m-sprite" width="12" height="16"></canvas>
-  <canvas id="m-ball" width="7" height="7"></canvas>
-</div>
 <footer>
   <div class="wrap">
     <span class="mono">© 2026 Bruno Alcocer</span>
-    <button type="button" class="mono m-toggle" id="m-toggle">Hide mascot</button>
+    <button type="button" class="mono m-toggle" id="m-toggle">Hide Brunito</button>
     <span class="mono">Cancún · Miami · New York</span>
   </div>
 </footer>
@@ -1027,11 +1036,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     catch (err) { status.textContent = "Copying is blocked here. Select the text and copy it by hand"; }
   });
 
-  /* ---------- Mascot: a small pixel footballer who rests on each section as you scroll ---------- */
+  /* ---------- Brunito: a small pixel footballer standing on the line at the top of each section ---------- */
   (() => {
-    const root = document.getElementById("mascot"), cv = document.getElementById("m-sprite"), bcv = document.getElementById("m-ball");
-    const bubble = document.getElementById("m-bubble"), toggle = document.getElementById("m-toggle");
-    const g = cv.getContext("2d"), bg = bcv.getContext("2d");
+    const toggle = document.getElementById("m-toggle"), html = document.documentElement;
     const PAL = { h: "#2A1B12", s: "#E3AE82", e: "#171A22", j: "#26457A", g: "#C8962E", w: "#F4EFE2", k: "#2B2F3A" };
     const STAND = [
       "...hhhhhh...", "..hhhhhhhh..", "..hhsssshh..", "..hsessesh..", "...ssssss...", "....ssss....",
@@ -1041,111 +1048,66 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     const FR = {
       stand: STAND,
       blink: withRows(STAND, { 3: "..hssssssh.." }),
-      runA: withRows(STAND, { 7: ".sjjjjgjjj..", 8: "..jjjjjjjjs.", 14: ".kkkk..kkk..", 15: ".......kkkk." }),
-      runB: withRows(STAND, { 7: "..jjjjgjjjs.", 8: ".sjjjjjjjj..", 14: "..kkk..kkkk.", 15: ".kkkk......." }),
-      jump: withRows(STAND, { 5: ".s..ssss..s.", 6: ".sjjjjjjjjs.", 7: "..jjjjgjjj..", 8: "..jjjjjjjj..", 12: "..sss..sss..", 13: ".kkkk..kkkk.", 14: "............", 15: "............" }),
+      kick: withRows(STAND, { 7: ".sjjjjgjjj..", 8: "..jjjjjjjjs.", 14: ".kkkk..kkk..", 15: ".......kkkk." }),
+      wave: withRows(STAND, { 4: "...ssssss.s.", 5: "....ssss..s.", 6: "..jjjjjjjjs.", 7: ".sjjjjgjjj..", 8: ".sjjjjjjjj.." }),
     };
     const BALL = ["..kkk..", ".kwwwk.", "kwwkwwk", "kwkkkwk", "kwwkwwk", ".kwwwk.", "..kkk.."];
     function paint(ctx, rows) {
       ctx.clearRect(0, 0, 12, 16);
       rows.forEach((r, y) => { for (let x = 0; x < r.length; x++) { const c = r[x]; if (c !== ".") { ctx.fillStyle = PAL[c]; ctx.fillRect(x, y, 1, 1); } } });
     }
-    paint(bg, BALL); paint(g, STAND);
-
     const SAY = ["Vamos", "Golazo", "Olé", "Let's go", "Hola"], KO_FOR = 20;
-    // His resting places: he stands on the line at the top of each section, and says something about it when clicked.
-    const LEDGES = [
-      [".ticker", "Welcome"], ["#journey", "Long way from Cancún"], ["#atlas", "Where next"], ["#favorites", "Good taste"],
-      ["#gallery", "Fine art"], ["#play", "Beat my score"], ["#contact", "Say hi"], ["footer", "Thanks for scrolling"],
-    ].map(([sel, line]) => ({ el: document.querySelector(sel), line })).filter(l => l.el);
-    const wrap = document.querySelector(".wrap");
-    let on = true; try { on = localStorage.getItem("ba-mascot") !== "off"; } catch (err) {}
-    let x = 0, y = 0, face = -1, jump = 0, last = 0, raf = 0, shown = "", said = -1, hush = 0;
-    let spot = null, arrived = false, ko = false, koEnd = 0, zzz = 0, clicks = [];
-    const corner = () => ({ x: innerWidth - 78, y: innerHeight - 84 });
-    function ledgeAt(l) {                               // where he stands on a section's top line, in screen coordinates
-      const r = wrap.getBoundingClientRect(), pad = parseFloat(getComputedStyle(wrap).paddingRight) || 0;
-      return { x: Math.min(innerWidth - 56, r.right - pad - 48), y: l.el.getBoundingClientRect().top - 63 };
-    }
-    function choose() {                                 // the section line on screen that is nearest the upper middle, if any
-      if (spot) { const p = ledgeAt(spot); if (p.y > 30 && p.y < innerHeight - 70) return spot; }
-      let best = null, bd = 1e9;
-      for (const l of LEDGES) { const p = ledgeAt(l); if (p.y > 70 && p.y < innerHeight - 110) { const d = Math.abs(p.y - innerHeight * .4); if (d < bd) { bd = d; best = l; } } }
-      return best;
-    }
-    function place(lift) {
-      root.style.transform = "translate3d(" + Math.round(x) + "px," + Math.round(y - lift) + "px,0)";
-      bcv.style.left = face > 0 ? "44px" : "-17px";
-      bcv.style.transform = "translateY(" + Math.round(-lift * 1.7) + "px)";
-    }
-    function draw(name) { if (name !== shown) { shown = name; paint(g, FR[name]); } }
-    function step(now) {
-      const dt = Math.min(.05, (now - last) / 1000 || 0); last = now;
-      let moving = false;
-      if (ko) {                                         // asleep: he stays exactly where he fell
-        if (spot) { const p = ledgeAt(spot); x = p.x; y = p.y; }
-        draw("blink"); place(0); raf = requestAnimationFrame(step); return;
-      }
-      const next = choose();
-      if (next !== spot) { spot = next; arrived = false; }
-      const t = spot ? ledgeAt(spot) : corner();
-      if (arrived) { x = t.x; y = t.y; }                // once he is standing there, he scrolls with the page
-      else {
-        const dx = t.x - x, dy = t.y - y, d = Math.hypot(dx, dy);
-        if (d < 4) { x = t.x; y = t.y; arrived = true; face = -1; }
-        else {
-          const v = Math.min(620, Math.max(120, d * 6));
-          x += dx / d * Math.min(d, v * dt); y += dy / d * Math.min(d, v * dt); moving = true;
-          if (Math.abs(dx) > 6) face = dx > 0 ? 1 : -1;
+    // Where each Brunito lives, what he is doing there, and what he says first when clicked.
+    const SPOTS = [
+      ["#journey", "", "Long way from Cancún"], ["#atlas", "sit", "Where next"], ["#favorites", "flip", "Good taste"],
+      ["#gallery", "sit", "Fine art"], ["#play", "juggle", "Beat my score"], ["#contact", "wave", "Say hi"],
+    ];
+    const all = [];
+    SPOTS.forEach(([sel, kind, line]) => {
+      const host = document.querySelector(sel); if (!host) return;
+      const el = document.createElement("div"); el.className = "brunito" + (kind ? " " + kind : ""); el.setAttribute("aria-hidden", "true");
+      el.innerHTML = '<div class="b-bubble"></div><div class="b-body"><canvas class="b-sprite" width="12" height="16"></canvas><canvas class="b-ball" width="7" height="7"></canvas></div>';
+      host.appendChild(el);
+      const me = { el, kind, line, g: el.querySelector(".b-sprite").getContext("2d"), bubble: el.querySelector(".b-bubble"), ko: false, clicks: [], said: -1, hush: 0, zzz: 0, koEnd: 0, alt: false };
+      paint(el.querySelector(".b-ball").getContext("2d"), BALL); paint(me.g, STAND);
+      const say = (text, ms) => { me.bubble.textContent = text; me.bubble.classList.add("on"); clearTimeout(me.hush); if (ms) me.hush = setTimeout(() => me.bubble.classList.remove("on"), ms); };
+      me.wake = () => { me.ko = false; clearInterval(me.zzz); clearTimeout(me.koEnd); el.classList.remove("ko"); paint(me.g, STAND); };
+      el.querySelector(".b-sprite").addEventListener("click", () => {
+        if (me.ko) return;
+        const now = performance.now();
+        me.clicks = me.clicks.filter(t => now - t < 2500); me.clicks.push(now);
+        if (me.clicks.length >= 3) {                    // three quick clicks knock him out for 20 seconds
+          me.ko = true; me.clicks = []; el.classList.remove("hop"); el.classList.add("ko"); paint(me.g, FR.blink);
+          let n = 0; say("Z"); clearInterval(me.zzz);
+          me.zzz = setInterval(() => { n = (n + 1) % 3; me.bubble.textContent = "Z" + "z".repeat(n); }, 600);
+          me.koEnd = setTimeout(() => { me.wake(); say("Otra vez", 1500); }, KO_FOR * 1000);
+          return;
         }
-      }
-      let lift = 0;
-      if (jump > 0) { jump = Math.max(0, jump - dt); lift = Math.sin(Math.PI * (1 - jump / .55)) * 30; }
-      if (jump > 0) draw("jump");
-      else if (moving) draw(Math.floor(now / 110) % 2 ? "runA" : "runB");
-      else draw(now % 3400 < 140 ? "blink" : "stand");
-      place(lift + (moving ? Math.abs(Math.sin(now / 110)) * 2 : 0));
-      raf = requestAnimationFrame(step);
-    }
-    function say(text, ms) {
-      bubble.textContent = text; bubble.classList.add("on");
-      clearTimeout(hush); if (ms) hush = setTimeout(() => bubble.classList.remove("on"), ms);
-    }
-    function wake() {
-      ko = false; clearInterval(zzz); root.classList.remove("ko"); shown = ""; draw("stand");
-      say("Otra vez", 1500);
-    }
-    function knockOut() {
-      ko = true; jump = 0; clicks = []; root.classList.add("ko"); shown = ""; draw("blink");
-      let n = 0; say("Z"); clearInterval(zzz);
-      zzz = setInterval(() => { n = (n + 1) % 3; bubble.textContent = "Z" + "z".repeat(n); }, 600);
-      clearTimeout(koEnd); koEnd = setTimeout(wake, KO_FOR * 1000);
-    }
-    function start() {
-      root.hidden = false; const c = corner(); x = c.x; y = c.y; spot = null; arrived = true; place(0);
-      if (reduce) return;                              // with reduced motion he just stands in the corner
-      cancelAnimationFrame(raf); last = performance.now(); raf = requestAnimationFrame(step);
-    }
-    function stop() { cancelAnimationFrame(raf); clearTimeout(koEnd); clearInterval(zzz); ko = false; root.classList.remove("ko"); bubble.classList.remove("on"); root.hidden = true; }
-    function label() { toggle.textContent = on ? "Hide mascot" : "Show mascot"; }
-    toggle.addEventListener("click", () => {
-      on = !on; try { localStorage.setItem("ba-mascot", on ? "on" : "off"); } catch (err) {}
-      label(); on ? start() : stop();
+        el.classList.remove("hop"); void el.offsetWidth; el.classList.add("hop");
+        if (me.clicks.length === 1) { say(me.line, 1600); return; }   // first click: a line about his section
+        me.said = (me.said + 1 + Math.floor(Math.random() * (SAY.length - 1))) % SAY.length;
+        say(SAY[me.said], 1300);
+      });
+      all.push(me);
     });
-    cv.addEventListener("click", () => {
-      if (ko) return;
-      const now = performance.now();
-      clicks = clicks.filter(t => now - t < 2500); clicks.push(now);
-      if (clicks.length >= 3) { knockOut(); return; }   // three quick clicks knock him out
-      if (!reduce) jump = .55;
-      if (spot && clicks.length === 1) { say(spot.line, 1600); return; }   // first click: a line about the section he is in
-      said = (said + 1 + Math.floor(Math.random() * (SAY.length - 1))) % SAY.length;
-      say(SAY[said], 1300);
-    });
-    addEventListener("resize", () => { if (reduce) { const c = corner(); x = c.x; y = c.y; place(0); } });
-    document.addEventListener("visibilitychange", () => { if (!on || reduce) return; if (document.hidden) cancelAnimationFrame(raf); else { last = performance.now(); raf = requestAnimationFrame(step); } });
-    label();
-    if (on) setTimeout(start, document.documentElement.classList.contains("loading") ? 2700 : 300);
+    if (!reduce) {
+      setInterval(() => {                               // everyone blinks now and then
+        all.forEach(m => { if (!m.ko && !m.alt) { paint(m.g, FR.blink); setTimeout(() => { if (!m.ko && !m.alt) paint(m.g, STAND); }, 140); } });
+      }, 3400);
+      setInterval(() => {                               // the juggler kicks and the one at the contact form waves
+        all.forEach(m => {
+          if (m.ko || (m.kind !== "juggle" && m.kind !== "wave")) return;
+          m.alt = !m.alt; paint(m.g, m.alt ? FR[m.kind === "wave" ? "wave" : "kick"] : STAND);
+        });
+      }, 425);
+    }
+    let on = true; try { on = localStorage.getItem("ba-mascot") !== "off"; } catch (err) {}
+    function apply() {
+      html.classList.toggle("no-brunito", !on); toggle.textContent = on ? "Hide Brunito" : "Show Brunito";
+      if (!on) all.forEach(m => { m.wake(); m.bubble.classList.remove("on"); });
+    }
+    toggle.addEventListener("click", () => { on = !on; try { localStorage.setItem("ba-mascot", on ? "on" : "off"); } catch (err) {} apply(); });
+    apply();
   })();
 
   /* ---------- Quotes: fade in when they scroll into view ---------- */
