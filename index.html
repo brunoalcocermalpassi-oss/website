@@ -166,7 +166,7 @@ a{color:inherit}
         <li><span class="mono">At work</span><strong>Insight Partners, Summer Analyst 2027</strong></li>
         <li><span class="mono">On campus</span><strong>Founder, Panther Venture Fund</strong></li>
       </ul>
-      <p class="social"><a href="https://www.linkedin.com/in/brunoalcocerm">LinkedIn</a><a href="https://www.instagram.com/brunoalcocer_/">Instagram</a><a href="https://letterboxd.com/bral_4/">Letterboxd</a><a href="#contact">Write to me</a></p>
+      <p class="social"><a href="https://www.linkedin.com/in/brunoalcocerm" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://www.instagram.com/brunoalcocer_/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://letterboxd.com/bral_4/" target="_blank" rel="noopener noreferrer">Letterboxd</a><a href="#contact">Write to me</a></p>
     </div>
 
   </div>
@@ -206,6 +206,7 @@ a{color:inherit}
 .shot img.zoom{cursor:zoom-in;transition:transform .25s,border-color .25s}
 .shot img.zoom:hover{transform:translateY(-3px) rotate(-.6deg);border-color:var(--gold)}
 .shot img.logo{height:110px;padding:0;border:0;background:none}
+.shot img.logo.tall{height:150px;border:1px solid var(--line)}
 .shot img.wordmark{height:auto;width:210px;padding:18px 22px;background:#F6F2E8;border:1px solid var(--line)}
 .shot img{display:block;height:150px;width:auto;max-width:100%;object-fit:cover;padding:5px;background:var(--paper-2);border:1px solid var(--line)}
 .jmap{position:sticky;top:24px;display:grid;gap:14px}
@@ -302,13 +303,13 @@ a{color:inherit}
           <p class="mono"><b>Summer 2025</b> · Cancún, Mexico</p>
           <h3>A Summer at Grupo Ultra</h3>
           <p>Went back home for the summer to work in finance at Grupo Ultra in Cancún</p>
-          <div class="shots"><figure class="shot"><img src="img/grupo-ultra.jpg" width="455" height="600" alt="Bruno in a blue Grupo Ultra polo" loading="lazy"><figcaption class="mono">Grupo Ultra, Cancún</figcaption></figure></div>
+          <div class="shots"><figure class="shot"><img class="logo tall" src="img/grupo-ultra-logo.png" width="360" height="360" alt="Grupo Ultra logo" loading="lazy"></figure><figure class="shot"><img src="img/grupo-ultra.jpg" width="455" height="600" alt="Bruno in a blue Grupo Ultra polo" loading="lazy"><figcaption class="mono">Grupo Ultra, Cancún</figcaption></figure></div>
         </li>
         <li class="stop" data-loc="3">
           <p class="mono"><b>January 2026</b> · Miami</p>
           <h3>Vice President of Investment Banking</h3>
           <p>Led weekly sessions on valuation, M&amp;A and modeling at the Phoenician Investment Fund, a student investment organization at FIU</p>
-          <p class="more"><a href="https://fiupif.org/">Website</a><a href="https://www.instagram.com/fiu_pif/">Instagram</a></p>
+          <p class="more"><a href="https://fiupif.org/" target="_blank" rel="noopener noreferrer">Website</a><a href="https://www.instagram.com/fiu_pif/" target="_blank" rel="noopener noreferrer">Instagram</a></p>
           <div class="shots"><figure class="shot"><img src="img/club-group.jpg" width="1003" height="560" alt="Student club members in suits on campus" loading="lazy"><figcaption class="mono">On campus at FIU</figcaption></figure></div>
         </li>
         <li class="stop" data-loc="4">
@@ -321,14 +322,14 @@ a{color:inherit}
           <p class="mono"><b>August 2026</b> · Miami</p>
           <h3>Launched the Cryptocurrency and Blockchain Association</h3>
           <p>FIU's first crypto and blockchain student organization. I founded it in February 2026, we held our first meeting in August, and we grew to more than 40 members</p>
-          <p class="more"><a href="https://www.instagram.com/cba_fiu/">Instagram</a></p>
-          <div class="shots"><figure class="shot"><img src="img/club-event.jpg" width="861" height="560" alt="Bruno with his co-founders after a guest speaker session" loading="lazy"><figcaption class="mono">With my co-founders after a guest speaker</figcaption></figure></div>
+          <p class="more"><a href="https://www.instagram.com/cba_fiu/" target="_blank" rel="noopener noreferrer">Instagram</a></p>
+          <div class="shots"><figure class="shot"><img class="logo tall" src="img/cba-logo.png" width="360" height="360" alt="Cryptocurrency and Blockchain Association logo" loading="lazy"></figure><figure class="shot"><img src="img/club-event.jpg" width="861" height="560" alt="Bruno with his co-founders after a guest speaker session" loading="lazy"><figcaption class="mono">With my co-founders after a guest speaker</figcaption></figure></div>
         </li>
         <li class="stop" data-loc="3">
           <p class="mono"><b>Fall 2026</b> · Miami</p>
           <h3>Panther Venture Fund</h3>
           <p>Founded FIU's first venture capital club. Our first class of 20 analysts starts in Spring 2027</p>
-          <p class="more"><a href="https://www.instagram.com/pantherventurefund/">Instagram</a></p>
+          <p class="more"><a href="https://www.instagram.com/pantherventurefund/" target="_blank" rel="noopener noreferrer">Instagram</a></p>
           <div class="shots"><figure class="shot"><img class="logo" src="img/pvf-logo.png" width="360" height="360" alt="Panther Venture Fund logo, an orange eye on navy" loading="lazy"><figcaption class="mono">Panther Venture Fund</figcaption></figure></div>
         </li>
         <li class="stop" data-loc="4">
@@ -366,17 +367,28 @@ a{color:inherit}
 .w-pin.on{fill:var(--lapis);stroke:var(--paper);r:6}
 .w-flight{fill:none;stroke:var(--lapis);stroke-width:1.3;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;pointer-events:none}
 .w-plane{fill:var(--lapis);stroke:var(--paper);stroke-width:1;pointer-events:none}
-.note{display:flex;gap:10px 18px;flex-wrap:wrap;align-items:baseline;min-height:2.2em;margin:22px 0 18px;padding-left:14px;border-left:1px solid var(--gold)}
-.note strong{font-family:var(--display);font-weight:400;font-size:26px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
 .chip{font:400 12px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink);background:transparent;border:1px solid var(--line);padding:9px 12px;border-radius:2px;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
 .chip:hover{border-color:var(--gold)}
 .chip.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-.cards{display:flex;gap:16px;margin-top:34px;overflow-x:auto;padding-bottom:6px}
-.card{flex:none;margin:0;display:grid;gap:8px;background:none;border:0;padding:0;cursor:pointer;text-align:left;color:inherit}
-.card img{display:block;height:clamp(200px,24vw,280px);width:auto;padding:6px;background:var(--paper-2);border:1px solid var(--line);transition:border-color .25s,transform .25s}
-.card:hover img{transform:translateY(-3px)}
-.card.on img{border-color:var(--gold)}
+.place{margin-top:22px;border:1px solid var(--line);border-top:2px solid var(--gold);background:var(--paper-2);padding:clamp(18px,2.6vw,30px);display:grid;gap:20px}
+.place-head{display:flex;gap:8px 18px;flex-wrap:wrap;align-items:baseline}
+.place-head h3{font-size:clamp(30px,3.6vw,46px);line-height:1}
+.place-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:clamp(18px,3vw,44px);align-items:start}
+.place-body.text-only,.place-body.photos-only{grid-template-columns:1fr}
+.place-body[hidden]{display:none}
+.p-row{display:grid;gap:4px}
+.p-row + .p-row{margin-top:16px}
+.p-row .mono{color:var(--gold-text)}
+.p-row p{font-size:21px;line-height:1.35}
+.place-photos{display:flex;gap:12px;flex-wrap:wrap}
+.place-photos:empty,.place-text:empty{display:none}
+.place-photos figure{margin:0;display:grid;gap:6px}
+.place-photos img{display:block;height:clamp(170px,19vw,230px);width:auto;max-width:100%;object-fit:cover;padding:5px;background:var(--paper);border:1px solid var(--line);cursor:zoom-in;transition:transform .25s,border-color .25s}
+.place-photos img:hover{transform:translateY(-3px) rotate(-.6deg);border-color:var(--gold)}
+.place.swap .place-head,.place.swap .place-body{animation:place-in .45s ease}
+@keyframes place-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (max-width:820px){.place-body{grid-template-columns:1fr}}
 </style>
 <section class="quote"><figure class="wrap">
   <blockquote>No good story comes from things going right</blockquote>
@@ -397,14 +409,14 @@ a{color:inherit}
       </div>
     </div>
     <svg id="wsvg" viewBox="0 0 1000 500" role="img" aria-label="World map with the places Bruno has visited filled in"></svg>
-    <p class="note" aria-live="polite"><strong id="n-name">Mexico</strong><span class="mono" id="n-where">North America</span><span id="n-text">Home. Tacos are the best thing ever</span></p>
     <div class="chips" id="chips"></div>
-    <div class="cards" id="cards">
-      <button type="button" class="card" id="card-japan" data-place="japan"><img src="img/japan.jpg" width="948" height="640" alt="Bruno and two friends wearing yukata in Japan" loading="lazy"><span class="mono">Japan</span></button>
-      <button type="button" class="card" id="card-morocco" data-place="morocco"><img src="img/morocco.jpg" width="525" height="700" alt="Bruno in the desert in Morocco with a camel behind him" loading="lazy"><span class="mono">Morocco</span></button>
-      <button type="button" class="card" id="card-netherlands" data-place="netherlands"><img src="img/amsterdam.jpg" width="520" height="700" alt="Bruno as a boy with a family member in Amsterdam, the Rijksmuseum behind them" loading="lazy"><span class="mono">Amsterdam, Netherlands</span></button>
-      <button type="button" class="card" id="card-portugal" data-place="portugal"><img src="img/portugal.jpg" width="525" height="700" alt="Bruno with two family members in front of a palace in Portugal" loading="lazy"><span class="mono">Sintra, Portugal</span></button>
-    </div>
+    <article class="place" id="place" aria-live="polite">
+      <header class="place-head"><h3 id="p-name">Mexico</h3><span class="mono" id="p-where">North America</span></header>
+      <div class="place-body" id="p-body">
+        <div class="place-text" id="p-text"></div>
+        <div class="place-photos" id="p-photos"></div>
+      </div>
+    </article>
   </div>
 </section>
 
@@ -431,50 +443,50 @@ a{color:inherit}
     <div class="fav">
       <div>
         <h3>Films</h3>
-        <p class="sub">My favorites, in no particular order. The rest is on <a class="inline" href="https://letterboxd.com/bral_4/">my Letterboxd</a></p>
+        <p class="sub">My favorites, in no particular order. The rest is on <a class="inline" href="https://letterboxd.com/bral_4/" target="_blank" rel="noopener noreferrer">my Letterboxd</a></p>
         <ul class="rows">
-          <li><span><a href="https://en.wikipedia.org/w/index.php?search=Dune%3A%20Part%20Two&amp;go=Go">Dune: Part Two</a></span><span class="mono">2024</span></li>
-          <li><span><a href="https://en.wikipedia.org/w/index.php?search=Forrest%20Gump&amp;go=Go">Forrest Gump</a></span><span class="mono">1994</span></li>
-          <li><span><a href="https://en.wikipedia.org/w/index.php?search=Isle%20of%20Dogs%20%28film%29&amp;go=Go">Isle of Dogs</a></span><span class="mono">2018</span></li>
-          <li><span><a href="https://en.wikipedia.org/w/index.php?search=Fantastic%20Mr.%20Fox%20%28film%29&amp;go=Go">Fantastic Mr. Fox</a></span><span class="mono">2009</span></li>
-          <li><span><a href="https://en.wikipedia.org/w/index.php?search=Hereditary%20%28film%29&amp;go=Go">Hereditary</a></span><span class="mono">2018</span></li>
-          <li><span><a href="https://en.wikipedia.org/w/index.php?search=Spirited%20Away&amp;go=Go">Spirited Away</a></span><span class="mono">2001</span></li>
-          <li><span><a href="https://en.wikipedia.org/w/index.php?search=Project%20Hail%20Mary%20%28film%29&amp;go=Go">Project Hail Mary</a></span><span class="mono">2026</span></li>
-          <li><span><a href="https://en.wikipedia.org/w/index.php?search=We%20Are%20the%20Nobles&amp;go=Go">Nosotros los Nobles</a></span><span class="mono">2013</span></li>
-          <li><span><a href="https://en.wikipedia.org/w/index.php?search=How%20to%20Lose%20a%20Guy%20in%2010%20Days&amp;go=Go">How to Lose a Guy in 10 Days</a></span><span class="mono">2003</span></li>
-          <li><span><a href="https://en.wikipedia.org/w/index.php?search=The%20Notebook&amp;go=Go">The Notebook</a></span><span class="mono">2004</span></li>
+          <li><span><a href="https://en.wikipedia.org/w/index.php?search=Dune%3A%20Part%20Two&amp;go=Go" target="_blank" rel="noopener noreferrer">Dune: Part Two</a></span><span class="mono">2024</span></li>
+          <li><span><a href="https://en.wikipedia.org/w/index.php?search=Forrest%20Gump&amp;go=Go" target="_blank" rel="noopener noreferrer">Forrest Gump</a></span><span class="mono">1994</span></li>
+          <li><span><a href="https://en.wikipedia.org/w/index.php?search=Isle%20of%20Dogs%20%28film%29&amp;go=Go" target="_blank" rel="noopener noreferrer">Isle of Dogs</a></span><span class="mono">2018</span></li>
+          <li><span><a href="https://en.wikipedia.org/w/index.php?search=Fantastic%20Mr.%20Fox%20%28film%29&amp;go=Go" target="_blank" rel="noopener noreferrer">Fantastic Mr. Fox</a></span><span class="mono">2009</span></li>
+          <li><span><a href="https://en.wikipedia.org/w/index.php?search=Hereditary%20%28film%29&amp;go=Go" target="_blank" rel="noopener noreferrer">Hereditary</a></span><span class="mono">2018</span></li>
+          <li><span><a href="https://en.wikipedia.org/w/index.php?search=Spirited%20Away&amp;go=Go" target="_blank" rel="noopener noreferrer">Spirited Away</a></span><span class="mono">2001</span></li>
+          <li><span><a href="https://en.wikipedia.org/w/index.php?search=Project%20Hail%20Mary%20%28film%29&amp;go=Go" target="_blank" rel="noopener noreferrer">Project Hail Mary</a></span><span class="mono">2026</span></li>
+          <li><span><a href="https://en.wikipedia.org/w/index.php?search=We%20Are%20the%20Nobles&amp;go=Go" target="_blank" rel="noopener noreferrer">Nosotros los Nobles</a></span><span class="mono">2013</span></li>
+          <li><span><a href="https://en.wikipedia.org/w/index.php?search=How%20to%20Lose%20a%20Guy%20in%2010%20Days&amp;go=Go" target="_blank" rel="noopener noreferrer">How to Lose a Guy in 10 Days</a></span><span class="mono">2003</span></li>
+          <li><span><a href="https://en.wikipedia.org/w/index.php?search=The%20Notebook&amp;go=Go" target="_blank" rel="noopener noreferrer">The Notebook</a></span><span class="mono">2004</span></li>
         </ul>
       </div>
       <div>
         <h3>Anime</h3>
         <ul class="rows" style="margin-top:14px">
-          <li><span><a href="https://en.wikipedia.org/w/index.php?search=Attack%20on%20Titan&amp;go=Go">Attack on Titan</a></span></li>
-          <li><span><a href="https://en.wikipedia.org/w/index.php?search=Hunter%20%C3%97%20Hunter&amp;go=Go">Hunter x Hunter</a></span></li>
-          <li><span><a href="https://en.wikipedia.org/w/index.php?search=Blue%20Lock&amp;go=Go">Blue Lock</a></span></li>
-          <li><span><a href="https://en.wikipedia.org/w/index.php?search=Vinland%20Saga%20%28TV%20series%29&amp;go=Go">Vinland Saga</a></span></li>
-          <li><span><a href="https://en.wikipedia.org/w/index.php?search=Re%3AZero&amp;go=Go">Re:Zero</a></span></li>
-          <li><span><a href="https://en.wikipedia.org/w/index.php?search=Jujutsu%20Kaisen&amp;go=Go">Jujutsu Kaisen</a></span></li>
-          <li><span><a href="https://en.wikipedia.org/w/index.php?search=Horimiya&amp;go=Go">Horimiya</a></span></li>
-          <li><span><a href="https://en.wikipedia.org/w/index.php?search=A%20Silent%20Voice%20%28film%29&amp;go=Go">A Silent Voice</a></span><span class="mono">Film</span></li>
+          <li><span><a href="https://en.wikipedia.org/w/index.php?search=Attack%20on%20Titan&amp;go=Go" target="_blank" rel="noopener noreferrer">Attack on Titan</a></span></li>
+          <li><span><a href="https://en.wikipedia.org/w/index.php?search=Hunter%20%C3%97%20Hunter&amp;go=Go" target="_blank" rel="noopener noreferrer">Hunter x Hunter</a></span></li>
+          <li><span><a href="https://en.wikipedia.org/w/index.php?search=Blue%20Lock&amp;go=Go" target="_blank" rel="noopener noreferrer">Blue Lock</a></span></li>
+          <li><span><a href="https://en.wikipedia.org/w/index.php?search=Vinland%20Saga%20%28TV%20series%29&amp;go=Go" target="_blank" rel="noopener noreferrer">Vinland Saga</a></span></li>
+          <li><span><a href="https://en.wikipedia.org/w/index.php?search=Re%3AZero&amp;go=Go" target="_blank" rel="noopener noreferrer">Re:Zero</a></span></li>
+          <li><span><a href="https://en.wikipedia.org/w/index.php?search=Jujutsu%20Kaisen&amp;go=Go" target="_blank" rel="noopener noreferrer">Jujutsu Kaisen</a></span></li>
+          <li><span><a href="https://en.wikipedia.org/w/index.php?search=Horimiya&amp;go=Go" target="_blank" rel="noopener noreferrer">Horimiya</a></span></li>
+          <li><span><a href="https://en.wikipedia.org/w/index.php?search=A%20Silent%20Voice%20%28film%29&amp;go=Go" target="_blank" rel="noopener noreferrer">A Silent Voice</a></span><span class="mono">Film</span></li>
         </ul>
         <h3 style="margin-top:34px">Teams</h3>
         <ul class="rows" style="margin-top:14px">
-          <li><span><a href="https://www.fcbarcelona.com/">FC Barcelona</a></span><span class="mono">Soccer</span></li>
-          <li><span><a href="https://en.wikipedia.org/w/index.php?search=Atlante%20F.C.&amp;go=Go">Atlante</a></span><span class="mono">Soccer, Mexico</span></li>
-          <li><span><a href="https://www.nba.com/knicks">New York Knicks</a></span><span class="mono">Basketball</span></li>
-          <li><span><a href="https://www.steelers.com/">Pittsburgh Steelers</a></span><span class="mono">Football</span></li>
+          <li><span><a href="https://www.fcbarcelona.com/" target="_blank" rel="noopener noreferrer">FC Barcelona</a></span><span class="mono">Soccer</span></li>
+          <li><span><a href="https://en.wikipedia.org/w/index.php?search=Atlante%20F.C.&amp;go=Go" target="_blank" rel="noopener noreferrer">Atlante</a></span><span class="mono">Soccer, Mexico</span></li>
+          <li><span><a href="https://www.nba.com/knicks" target="_blank" rel="noopener noreferrer">New York Knicks</a></span><span class="mono">Basketball</span></li>
+          <li><span><a href="https://www.steelers.com/" target="_blank" rel="noopener noreferrer">Pittsburgh Steelers</a></span><span class="mono">Football</span></li>
           <li><span>Golf</span><span class="mono">Learning, badly</span></li>
         </ul>
       </div>
       <div>
         <h3>Books</h3>
         <ul class="rows" style="margin-top:14px">
-          <li><span><a href="https://en.wikipedia.org/w/index.php?search=Dune%20%28novel%29&amp;go=Go">Dune</a></span><span class="mono">Frank Herbert</span></li>
-          <li><span><a href="https://en.wikipedia.org/w/index.php?search=Sapiens%3A%20A%20Brief%20History%20of%20Humankind&amp;go=Go">Sapiens</a></span><span class="mono">Yuval Noah Harari</span></li>
-          <li><span><a href="https://en.wikipedia.org/w/index.php?search=Liar%27s%20Poker&amp;go=Go">Liar's Poker</a></span><span class="mono">Michael Lewis</span></li>
-          <li><span><a href="https://en.wikipedia.org/w/index.php?search=The%20Bitcoin%20Standard&amp;go=Go">The Bitcoin Standard</a></span><span class="mono">Saifedean Ammous</span></li>
-          <li><span><a href="https://en.wikipedia.org/w/index.php?search=The%2048%20Laws%20of%20Power&amp;go=Go">The 48 Laws of Power</a></span><span class="mono">Robert Greene</span></li>
-          <li><span><a href="https://en.wikipedia.org/w/index.php?search=Atomic%20Habits&amp;go=Go">Atomic Habits</a></span><span class="mono">James Clear</span></li>
+          <li><span><a href="https://en.wikipedia.org/w/index.php?search=Dune%20%28novel%29&amp;go=Go" target="_blank" rel="noopener noreferrer">Dune</a></span><span class="mono">Frank Herbert</span></li>
+          <li><span><a href="https://en.wikipedia.org/w/index.php?search=Sapiens%3A%20A%20Brief%20History%20of%20Humankind&amp;go=Go" target="_blank" rel="noopener noreferrer">Sapiens</a></span><span class="mono">Yuval Noah Harari</span></li>
+          <li><span><a href="https://en.wikipedia.org/w/index.php?search=Liar%27s%20Poker&amp;go=Go" target="_blank" rel="noopener noreferrer">Liar's Poker</a></span><span class="mono">Michael Lewis</span></li>
+          <li><span><a href="https://en.wikipedia.org/w/index.php?search=The%20Bitcoin%20Standard&amp;go=Go" target="_blank" rel="noopener noreferrer">The Bitcoin Standard</a></span><span class="mono">Saifedean Ammous</span></li>
+          <li><span><a href="https://en.wikipedia.org/w/index.php?search=The%2048%20Laws%20of%20Power&amp;go=Go" target="_blank" rel="noopener noreferrer">The 48 Laws of Power</a></span><span class="mono">Robert Greene</span></li>
+          <li><span><a href="https://en.wikipedia.org/w/index.php?search=Atomic%20Habits&amp;go=Go" target="_blank" rel="noopener noreferrer">Atomic Habits</a></span><span class="mono">James Clear</span></li>
         </ul>
         <h3 style="margin-top:34px">The Table</h3>
         <p class="sub">The dishes I love most</p>
@@ -509,15 +521,15 @@ a{color:inherit}
       <h2>Paintings I Keep Coming Back To</h2>
     </div>
     <ol class="plates">
-      <li class="plate"><h3><a href="https://en.wikipedia.org/wiki/The_Garden_of_Earthly_Delights">The Garden of Earthly Delights, Hell</a></h3><p class="by">Hieronymus Bosch</p><p class="mono">1490 to 1510</p></li>
-      <li class="plate"><h3><a href="https://en.wikipedia.org/wiki/Wanderer_above_the_Sea_of_Fog">Wanderer Above the Sea of Fog</a></h3><p class="by">Caspar David Friedrich</p><p class="mono">About 1818</p></li>
-      <li class="plate"><h3><a href="https://wellcomecollection.org/works/pp9a7w9r">The Fall of Babylon</a></h3><p class="by">John Martin</p><p class="mono">1819</p></li>
-      <li class="plate"><h3><a href="https://en.wikipedia.org/wiki/Impression,_Sunrise">Impression, Sunrise</a></h3><p class="by">Claude Monet</p><p class="mono">1872</p></li>
-      <li class="plate"><h3><a href="https://historia-arte.com/obras/hipnosis">Hypnose</a></h3><p class="by">Sascha Schneider</p><p class="mono">1904</p></li>
-      <li class="plate"><h3><a href="https://en.wikipedia.org/wiki/The_Kiss_(Klimt)">The Kiss</a></h3><p class="by">Gustav Klimt</p><p class="mono">1907 to 1908</p></li>
-      <li class="plate"><h3><a href="https://arthur.io/art/rene-magritte/the-art-of-conversation">The Art of Conversation</a></h3><p class="by">René Magritte</p><p class="mono">1950</p></li>
-      <li class="plate"><h3><a href="https://www.centrepompidou.fr/en/ressources/oeuvre/cKagoa">Anthropometry of the Blue Period</a></h3><p class="by">Yves Klein</p><p class="mono">1960</p></li>
-      <li class="plate"><h3><a href="https://www.reddit.com/r/museum/comments/qq0zb7/merab_abramishvili_black_panther_2005_2000_1293/">Black Panther</a></h3><p class="by">Merab Abramishvili</p><p class="mono">2005</p></li>
+      <li class="plate"><h3><a href="https://en.wikipedia.org/wiki/The_Garden_of_Earthly_Delights" target="_blank" rel="noopener noreferrer">The Garden of Earthly Delights, Hell</a></h3><p class="by">Hieronymus Bosch</p><p class="mono">1490 to 1510</p></li>
+      <li class="plate"><h3><a href="https://en.wikipedia.org/wiki/Wanderer_above_the_Sea_of_Fog" target="_blank" rel="noopener noreferrer">Wanderer Above the Sea of Fog</a></h3><p class="by">Caspar David Friedrich</p><p class="mono">About 1818</p></li>
+      <li class="plate"><h3><a href="https://wellcomecollection.org/works/pp9a7w9r" target="_blank" rel="noopener noreferrer">The Fall of Babylon</a></h3><p class="by">John Martin</p><p class="mono">1819</p></li>
+      <li class="plate"><h3><a href="https://en.wikipedia.org/wiki/Impression,_Sunrise" target="_blank" rel="noopener noreferrer">Impression, Sunrise</a></h3><p class="by">Claude Monet</p><p class="mono">1872</p></li>
+      <li class="plate"><h3><a href="https://historia-arte.com/obras/hipnosis" target="_blank" rel="noopener noreferrer">Hypnose</a></h3><p class="by">Sascha Schneider</p><p class="mono">1904</p></li>
+      <li class="plate"><h3><a href="https://en.wikipedia.org/wiki/The_Kiss_(Klimt)" target="_blank" rel="noopener noreferrer">The Kiss</a></h3><p class="by">Gustav Klimt</p><p class="mono">1907 to 1908</p></li>
+      <li class="plate"><h3><a href="https://arthur.io/art/rene-magritte/the-art-of-conversation" target="_blank" rel="noopener noreferrer">The Art of Conversation</a></h3><p class="by">René Magritte</p><p class="mono">1950</p></li>
+      <li class="plate"><h3><a href="https://www.centrepompidou.fr/en/ressources/oeuvre/cKagoa" target="_blank" rel="noopener noreferrer">Anthropometry of the Blue Period</a></h3><p class="by">Yves Klein</p><p class="mono">1960</p></li>
+      <li class="plate"><h3><a href="https://www.reddit.com/r/museum/comments/qq0zb7/merab_abramishvili_black_panther_2005_2000_1293/" target="_blank" rel="noopener noreferrer">Black Panther</a></h3><p class="by">Merab Abramishvili</p><p class="mono">2005</p></li>
     </ol>
   </div>
 </section>
@@ -586,9 +598,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <p>Leave your name and email so I can write back</p>
       <p class="addr" id="c-addr">brunoalcocermalpassi@gmail.com</p>
       <div class="links">
-        <a href="https://www.linkedin.com/in/brunoalcocerm">LinkedIn</a>
-        <a href="https://www.instagram.com/brunoalcocer_/">Instagram</a>
-        <a href="https://letterboxd.com/bral_4/">Letterboxd</a>
+        <a href="https://www.linkedin.com/in/brunoalcocerm" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://www.instagram.com/brunoalcocer_/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://letterboxd.com/bral_4/" target="_blank" rel="noopener noreferrer">Letterboxd</a>
       </div>
     </div>
     <form id="c-form" novalidate>
@@ -717,17 +729,33 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   onScroll();
 
   /* ---------- Atlas: the places I have been ---------- */
+  // One entry per place: continent, cities visited, what I loved, and up to three photos.
   const PLACES = {
-    mexico: ["North America", "Home. Tacos are the best thing ever"],
-    usa: ["North America", "Where I live now. Florida for school, New York for work"],
-    guatemala: ["North America", "Beautiful"],
-    costarica: ["North America", ""],
-    argentina: ["South America", "A summer at River Plate. Choripán and alfajores"],
-    brazil: ["South America", ""], peru: ["South America", ""], chile: ["South America", ""], uruguay: ["South America", ""],
-    england: ["Europe", ""], scotland: ["Europe", ""], ireland: ["Europe", ""],
-    spain: ["Europe", ""], italy: ["Europe", "Pizza and gnocchi"], france: ["Europe", ""],
-    netherlands: ["Europe", ""], germany: ["Europe", ""], portugal: ["Europe", ""], greece: ["Europe", ""],
-    morocco: ["Africa", ""], japan: ["Asia", "Sushi, my favorite food"],
+    mexico: { where: "North America", cities: ["Cancún", "San Luis Potosí"], loved: "Home. Tacos are the best thing ever", photos: [] },
+    usa: { where: "North America", cities: ["Miami", "New York", "Montverde"], loved: "Where I live now. Florida for school, New York for work", photos: [] },
+    guatemala: { where: "North America", cities: [], loved: "Beautiful", photos: [] },
+    costarica: { where: "North America", cities: [], loved: "", photos: [] },
+    argentina: { where: "South America", cities: ["Buenos Aires"], loved: "A summer at River Plate. Choripán and alfajores", photos: [] },
+    brazil: { where: "South America", cities: [], loved: "", photos: [] },
+    peru: { where: "South America", cities: [], loved: "", photos: [] },
+    chile: { where: "South America", cities: [], loved: "", photos: [] },
+    uruguay: { where: "South America", cities: [], loved: "", photos: [] },
+    england: { where: "Europe", cities: [], loved: "", photos: [] },
+    scotland: { where: "Europe", cities: [], loved: "", photos: [] },
+    ireland: { where: "Europe", cities: [], loved: "", photos: [] },
+    spain: { where: "Europe", cities: [], loved: "", photos: [] },
+    italy: { where: "Europe", cities: [], loved: "Pizza and gnocchi", photos: [] },
+    france: { where: "Europe", cities: [], loved: "", photos: [] },
+    netherlands: { where: "Europe", cities: ["Amsterdam"], loved: "", photos: [
+      { src: "img/amsterdam.jpg", w: 520, h: 700, cap: "Amsterdam", alt: "Bruno as a boy with a family member in Amsterdam, the Rijksmuseum behind them" }] },
+    germany: { where: "Europe", cities: [], loved: "", photos: [] },
+    portugal: { where: "Europe", cities: ["Sintra"], loved: "", photos: [
+      { src: "img/portugal.jpg", w: 525, h: 700, cap: "Sintra", alt: "Bruno with two family members in front of a palace in Portugal" }] },
+    greece: { where: "Europe", cities: [], loved: "", photos: [] },
+    morocco: { where: "Africa", cities: [], loved: "", photos: [
+      { src: "img/morocco.jpg", w: 525, h: 700, cap: "Morocco", alt: "Bruno in the desert in Morocco with a camel behind him" }] },
+    japan: { where: "Asia", cities: [], loved: "Sushi, my favorite food", photos: [
+      { src: "img/japan.jpg", w: 948, h: 640, cap: "Japan", alt: "Bruno and two friends wearing yukata in Japan" }] },
   };
   if (A) {
     const Wd = A.world, svg = document.getElementById("wsvg");
@@ -759,30 +787,60 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       };
       flying = requestAnimationFrame(step);
     }
-    const chipBox = document.getElementById("chips");
-    const nName = document.getElementById("n-name"), nWhere = document.getElementById("n-where"), nText = document.getElementById("n-text");
-    function pick(id) {
+    const chipBox = document.getElementById("chips"), place = document.getElementById("place");
+    const pName = document.getElementById("p-name"), pWhere = document.getElementById("p-where");
+    const pBody = document.getElementById("p-body"), pText = document.getElementById("p-text"), pPhotos = document.getElementById("p-photos");
+    let selected = "";
+    // show: light the place up on the map. pick: also open its panel.
+    function show(id) {
       const p = Wd.pins.find(x => x.id === id); if (!p) return;
-      nName.textContent = p.name; nWhere.textContent = PLACES[id][0]; nText.textContent = PLACES[id][1];
       shapes.forEach(s => s.node.classList.toggle("on", s.ids.includes(id)));
       for (const k in pins) pins[k].classList.toggle("on", k === id);
-      for (const k in chips) { chips[k].classList.toggle("on", k === id); chips[k].setAttribute("aria-pressed", k === id); }
-      document.querySelectorAll("#cards .card").forEach(c => c.classList.toggle("on", c.dataset.place === id));
       fly(p);
+    }
+    function row(label, text) {
+      const r = document.createElement("div"); r.className = "p-row";
+      const l = document.createElement("span"); l.className = "mono"; l.textContent = label;
+      const t = document.createElement("p"); t.textContent = text;
+      r.append(l, t); return r;
+    }
+    function pick(id) {
+      const p = Wd.pins.find(x => x.id === id), P = PLACES[id]; if (!p || !P) return;
+      show(id);
+      for (const k in chips) { chips[k].classList.toggle("on", k === id); chips[k].setAttribute("aria-pressed", k === id); }
+      if (id === selected) return;
+      selected = id;
+      pName.textContent = p.name; pWhere.textContent = P.where;
+      pText.replaceChildren(); pPhotos.replaceChildren();
+      if (P.cities.length) pText.append(row(P.cities.length > 1 ? "Cities" : "City", P.cities.join(" · ")));
+      if (P.loved) pText.append(row("What I Loved", P.loved));
+      P.photos.forEach(ph => {
+        const fig = document.createElement("figure"), img = document.createElement("img"), cap = document.createElement("figcaption");
+        img.src = ph.src; img.width = ph.w; img.height = ph.h; img.alt = ph.alt; img.loading = "lazy"; img.tabIndex = 0; img.setAttribute("role", "button");
+        cap.className = "mono"; cap.textContent = ph.cap;
+        fig.append(img, cap); pPhotos.append(fig);
+      });
+      const hasText = pText.childElementCount > 0, hasPhotos = P.photos.length > 0;
+      pBody.hidden = !hasText && !hasPhotos;
+      pBody.classList.toggle("text-only", hasText && !hasPhotos);
+      pBody.classList.toggle("photos-only", !hasText && hasPhotos);
+      if (!reduce) { place.classList.remove("swap"); void place.offsetWidth; place.classList.add("swap"); }
     }
     Wd.pins.forEach(p => {
       const b = document.createElement("button");
       b.type = "button"; b.className = "chip"; b.textContent = p.name; b.id = "chip-" + p.id;
       b.addEventListener("click", () => pick(p.id));
-      b.addEventListener("mouseenter", () => pick(p.id));
-      b.addEventListener("focus", () => pick(p.id));
+      b.addEventListener("mouseenter", () => show(p.id));
       chipBox.appendChild(b); chips[p.id] = b;
     });
+    chipBox.addEventListener("mouseleave", () => show(selected));
     shapes.forEach(s => {
-      s.node.addEventListener("mouseenter", () => pick(s.ids[0]));
+      s.node.addEventListener("mouseenter", () => show(s.ids[0]));
       s.node.addEventListener("click", () => pick(s.ids[0]));
     });
-    document.querySelectorAll("#cards .card").forEach(c => c.addEventListener("click", () => pick(c.dataset.place)));
+    svg.addEventListener("mouseleave", () => show(selected));
+    pPhotos.addEventListener("click", e => { if (e.target.tagName === "IMG") openLb(e.target); });
+    pPhotos.addEventListener("keydown", e => { if (e.target.tagName === "IMG" && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openLb(e.target); } });
     pick("mexico");
   }
 
@@ -802,15 +860,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   const lb = document.getElementById("lightbox"), lbImg = document.getElementById("lb-img"), lbCap = document.getElementById("lb-cap");
   let lbFrom = null;
   const closeLb = () => { lb.hidden = true; lbImg.removeAttribute("src"); if (lbFrom) lbFrom.focus(); };
+  function openLb(img) {
+    const cap = img.parentElement.querySelector("figcaption");
+    lbFrom = img; lbImg.src = img.currentSrc || img.src; lbImg.alt = img.alt; lbCap.textContent = cap ? cap.textContent : "";
+    lb.hidden = false; document.getElementById("lb-close").focus();
+  }
   document.querySelectorAll(".shot img:not(.logo):not(.wordmark)").forEach(img => {
     img.classList.add("zoom"); img.tabIndex = 0; img.setAttribute("role", "button");
-    const open = () => {
-      const cap = img.parentElement.querySelector("figcaption");
-      lbFrom = img; lbImg.src = img.currentSrc || img.src; lbImg.alt = img.alt; lbCap.textContent = cap ? cap.textContent : "";
-      lb.hidden = false; document.getElementById("lb-close").focus();
-    };
-    img.addEventListener("click", open);
-    img.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
+    img.addEventListener("click", () => openLb(img));
+    img.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openLb(img); } });
   });
   document.getElementById("lb-close").addEventListener("click", closeLb);
   lb.addEventListener("click", e => { if (e.target === lb) closeLb(); });
