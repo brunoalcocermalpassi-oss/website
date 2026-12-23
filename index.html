@@ -787,7 +787,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       cities: ["Miami", "New York", "Montverde", "Orlando", "Tampa", "Boston", "Washington, D.C.", "Charlotte", "Dallas", "Austin", "Las Vegas", "Los Angeles", "San Diego", "San Francisco", "Maine"],
       loved: "Where I live now. Florida for school, New York for work",
       learned: "In the USA, people do not care where you are coming from. You just have to show up and do your best. It is the land of opportunity, and you can achieve anything if you put your mind to it",
-      photos: [] },
+      photos: [
+        { src: "img/usa-dc.jpg", w: 600, h: 800, cap: "Washington, D.C.", alt: "Five FIU soccer players in team gear standing in front of the Washington Monument" },
+        { src: "img/usa-miami.jpg", w: 600, h: 800, cap: "Miami", alt: "A Miami street at night between tall towers, with a striped mural on one building" },
+        { src: "img/usa-new-york.jpg", w: 600, h: 800, cap: "New York", alt: "A cobblestone street in New York in the snow, with red brick buildings and a cafe sign" }] },
     guatemala: { where: "North America", cities: [], loved: "Beautiful", photos: [] },
     costarica: { where: "North America", cities: [], loved: "", photos: [] },
     argentina: { where: "South America", cities: ["Buenos Aires"], loved: "A summer at River Plate. Choripán and alfajores", photos: [] },
@@ -867,7 +870,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       selected = id;
       pName.textContent = p.name; pWhere.textContent = P.where;
       pText.replaceChildren(); pPhotos.replaceChildren();
-      if (P.cities.length) pText.append(row(P.cities.length > 1 ? "Cities" : "City", P.cities.join(" · ")));
+      if (P.cities.length) pText.append(row(P.cities.length > 1 ? "Cities" : "City", P.cities.join("\u00a0· ")));
       if (P.loved) pText.append(row("What I Loved", P.loved));
       if (P.learned) pText.append(row("What I Learned", P.learned));
       P.photos.forEach(ph => {
