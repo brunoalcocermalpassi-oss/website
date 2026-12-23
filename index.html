@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bruno Alcocer</title>
+<meta name="description" content="Bruno Alcocer. Division 1 soccer player at FIU, founder of Panther Venture Fund, and incoming Summer Analyst at Insight Partners">
+<meta property="og:title" content="Bruno Alcocer">
+<meta property="og:description" content="From Cancún to New York, one team at a time">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&family=Marcellus&display=swap" rel="stylesheet">
+<style>
+/* Plan: a Renaissance notebook from the future. Limestone paper, indigo ink, gold leaf and lapis.
+   Layout: left-aligned folios with a narrow annotation margin; the journey map is the one bold moment. */
+:root{
+  --paper:#ECE6D8; --paper-2:#E1DAC8; --ink:#171A22; --ink-soft:#57564F;
+  --gold:#A9781F; --gold-text:#80570F; --lapis:#26457A; --line:#171A2233;
+  --display:"Marcellus","Cinzel","Trajan Pro",Georgia,serif;
+  --body:"EB Garamond","Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#10131B; --paper-2:#181C27; --ink:#EAE3D1; --ink-soft:#A9A493;
+  --gold:#D2A54A; --gold-text:#DDB866; --lapis:#86A6E0; --line:#EAE3D12E; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --paper:#10131B; --paper-2:#181C27; --ink:#EAE3D1; --ink-soft:#A9A493;
+  --gold:#D2A54A; --gold-text:#DDB866; --lapis:#86A6E0; --line:#EAE3D12E; color-scheme:dark;}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 19px/1.55 var(--body);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--lapis);outline-offset:3px}
+.mono{font:400 12px/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(18px,4vw,48px)}
+.folio{padding:clamp(64px,9vw,128px) 0;border-top:1px solid var(--line)}
+.folio-head{display:grid;gap:14px;margin-bottom:clamp(32px,5vw,64px);max-width:720px}
+.folio-head h2{font-size:clamp(38px,5.4vw,68px);line-height:1.02;letter-spacing:.01em}
+.folio-head .mono b{color:var(--gold-text);font-weight:500}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;overflow:hidden;padding-bottom:clamp(150px,21vw,280px)}
+#sky{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero .wrap{position:relative}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;padding-top:26px}
+.top .mark{font-family:var(--display);font-size:20px;letter-spacing:.14em;text-decoration:none}
+.top nav{display:flex;gap:clamp(14px,2.4vw,30px);flex-wrap:wrap}
+.top nav a{font:400 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;text-decoration:none;padding:6px 0;border-bottom:1px solid transparent;transition:border-color .2s,color .2s}
+.top nav a:hover{border-color:var(--gold);color:var(--gold-text)}
+.hero-body{display:grid;gap:26px;padding-top:clamp(56px,9vw,120px);max-width:860px}
+.hero h1{font-size:clamp(60px,11.5vw,160px);line-height:.9;letter-spacing:.02em;text-transform:uppercase;margin-left:-.04em}
+.hero .lead{font-size:clamp(21px,2.1vw,26px);line-height:1.4;max-width:30em}
+.now{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 28px}
+@media (max-width:760px){.now{grid-template-columns:1fr}}
+.social{display:flex;flex-wrap:wrap;gap:10px 22px}
+.social a{font:500 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;text-decoration:none;padding:10px 0;border-bottom:1px solid var(--gold);transition:color .2s}
+.social a:hover{color:var(--gold-text)}
+.now li{display:grid;gap:2px;align-content:start;padding-left:14px;border-left:1px solid var(--gold)}
+.now strong{font-weight:500;font-size:18px;line-height:1.25}
+</style>
+<header class="hero" id="top">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="top">
+      <a class="mark" href="#top">B · A</a>
+      <nav aria-label="Sections">
+        <a href="#journey">Journey</a>
+        <a href="#atlas">Atlas</a>
+        <a href="#favorites">Favorites</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+    <div class="hero-body">
+      <p class="mono">Cancún 21.16° N, 86.85° W &rarr; Miami 25.76° N, 80.37° W</p>
+      <h1>Bruno<br>Alcocer</h1>
+      <p class="lead">I left home at 14 to play soccer. Today I play Division 1 at FIU, run a venture capital club, and will join Insight Partners as a Summer Analyst in 2027</p>
+      <ul class="now">
+        <li><span class="mono">On the field</span><strong>FIU Men's Soccer, Division 1</strong></li>
+        <li><span class="mono">At work</span><strong>Insight Partners, Summer Analyst 2027</strong></li>
+        <li><span class="mono">On campus</span><strong>Founder, Panther Venture Fund</strong></li>
+      </ul>
+      <p class="social"><a href="https://www.linkedin.com/in/brunoalcocerm">LinkedIn</a><a href="https://www.instagram.com/brunoalcocer_/">Instagram</a><a href="https://letterboxd.com/bral_4/">Letterboxd</a><a href="#contact">Write to me</a></p>
+    </div>
+
+  </div>
+</header>
+
+<style>
+.ticker{overflow:hidden;border-top:1px solid var(--line);padding:18px 0}
+.ticker-run{display:flex;width:max-content;animation:tick 70s linear infinite}
+.ticker:hover .ticker-run{animation-play-state:paused}
+.ticker span{display:flex;align-items:center;gap:26px;padding-right:26px;white-space:nowrap}
+.ticker b{font:400 20px/1 var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft)}
+.ticker i{font-style:normal;font-size:11px;color:var(--gold)}
+@keyframes tick{to{transform:translateX(-50%)}}
+</style>
+<div class="ticker" aria-hidden="true"><div class="ticker-run"><span><b>Cancún</b><i>✦</i><b>Barcelona Academy</b><i>✦</i><b>Pumas</b><i>✦</i><b>Atlante</b><i>✦</i><b>River Plate</b><i>✦</i><b>Montverde</b><i>✦</i><b>Atlético San Luis</b><i>✦</i><b>Mexico U17</b><i>✦</i><b>FIU</b><i>✦</i><b>Insight Partners</b><i>✦</i><b>Panther Venture Fund</b><i>✦</i></span><span><b>Cancún</b><i>✦</i><b>Barcelona Academy</b><i>✦</i><b>Pumas</b><i>✦</i><b>Atlante</b><i>✦</i><b>River Plate</b><i>✦</i><b>Montverde</b><i>✦</i><b>Atlético San Luis</b><i>✦</i><b>Mexico U17</b><i>✦</i><b>FIU</b><i>✦</i><b>Insight Partners</b><i>✦</i><b>Panther Venture Fund</b><i>✦</i></span></div></div>
+
+<style>
+.journey-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:clamp(28px,5vw,80px);align-items:start}
+.stops-wrap{position:relative}
+.stops{list-style:none;margin:0;padding:0 0 0 34px;position:relative;display:grid;gap:clamp(34px,5vw,58px)}
+.stops::before{content:"";position:absolute;left:5px;top:8px;bottom:8px;width:1px;background:var(--line)}
+.rail{position:absolute;left:4px;top:8px;width:3px;height:0;background:var(--gold);transition:height .5s ease}
+.stop{position:relative;display:grid;gap:6px;max-width:34em;opacity:.62;transition:opacity .4s}
+.stop.on,.stop.past{opacity:1}
+.stop::before{content:"";position:absolute;left:-34px;top:7px;width:11px;height:11px;border-radius:50%;background:var(--paper);border:1px solid var(--ink-soft);transition:background .3s,border-color .3s,transform .3s}
+.stop.past::before{background:var(--gold);border-color:var(--gold)}
+.stop.on::before{background:var(--gold);border-color:var(--gold);transform:scale(1.5)}
+.stop .mono b{color:var(--gold-text);font-weight:500}
+.stop h3{font-size:clamp(24px,2.6vw,32px);line-height:1.12}
+.stop p{color:var(--ink-soft)}
+.shots{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px}
+.more{display:flex;flex-wrap:wrap;gap:6px 18px}
+.more a,a.inline{color:var(--gold-text);text-decoration:none;border-bottom:1px solid var(--gold)}
+.more a{font:500 12px/1.9 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.more a:hover,a.inline:hover{color:var(--ink)}
+.shot{margin:0;display:grid;gap:6px;justify-items:start}
+.shot img.zoom{cursor:zoom-in;transition:transform .25s,border-color .25s}
+.shot img.zoom:hover{transform:translateY(-3px) rotate(-.6deg);border-color:var(--gold)}
+.shot img.logo{height:110px;padding:0;border:0;background:none}
+.shot img.wordmark{height:auto;width:210px;padding:18px 22px;background:#F6F2E8;border:1px solid var(--line)}
+.shot img{display:block;height:150px;width:auto;max-width:100%;object-fit:cover;padding:5px;background:var(--paper-2);border:1px solid var(--line)}
+.jmap{position:sticky;top:24px;display:grid;gap:14px}
+.jmap svg{width:100%;height:auto;display:block;background:var(--paper-2);border:1px solid var(--line)}
+.j-land{fill:var(--paper);stroke:var(--ink-soft);stroke-width:.6;vector-effect:non-scaling-stroke}
+.j-arc{fill:none;stroke:var(--gold);stroke-width:2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.1s ease}
+.j-arc.drawn{stroke-dashoffset:0}
+.j-city circle{fill:var(--paper);stroke:var(--ink);transition:fill .3s}
+.j-city text{font:500 13px var(--mono);fill:var(--ink-soft);letter-spacing:.04em;paint-order:stroke;stroke:var(--paper-2);stroke-width:4px;stroke-linejoin:round}
+.j-city.seen circle{fill:var(--gold);stroke:var(--gold)}
+.j-city.here circle{fill:var(--gold);stroke:var(--ink)}
+.j-city.here text{fill:var(--ink)}
+.j-city text{transition:opacity .4s}
+.jmap svg.wide .j-city.minor:not(.here) text{opacity:0}
+.j-ring{fill:none;stroke:var(--gold);stroke-width:1;opacity:.7;transform-box:fill-box;transform-origin:center;animation:ring 2.6s ease-out infinite}
+@keyframes ring{from{transform:scale(.4);opacity:.8}to{transform:scale(2.2);opacity:0}}
+.jcap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+.jcap strong{font-family:var(--display);font-weight:400;font-size:24px}
+@media (max-width:860px){
+  .journey-grid{grid-template-columns:1fr}
+  .jmap{position:static;order:-1;max-width:420px}
+}
+</style>
+<section class="folio" id="journey">
+  <div class="wrap">
+    <div class="folio-head">
+      <p class="mono"><b>The journey</b></p>
+      <h2>From Cancún to New York, One Team at a Time</h2>
+      <p>Scroll to follow the route. Every stop below is a place I lived and a team I played for</p>
+    </div>
+    <div class="journey-grid">
+      <div class="stops-wrap">
+      <span class="rail" id="rail" aria-hidden="true"></span>
+      <ol class="stops" id="stops">
+        <li class="stop" data-loc="0">
+          <p class="mono"><b>2004</b> · Cancún, Mexico</p>
+          <h3>Born in Cancún</h3>
+          <p>Raised on the Caribbean coast of Mexico</p>
+        </li>
+        <li class="stop" data-loc="0">
+          <p class="mono"><b>Age 3</b> · Cancún</p>
+          <h3>First Touches</h3>
+          <p>Started playing at three and spent my childhood at the Barcelona Academy in Cancún, until I was 11</p>
+          <div class="shots"><figure class="shot"><img src="img/barca-trophy.jpg" width="330" height="453" alt="Bruno as a child holding a trophy in a Barcelona shirt" loading="lazy"><figcaption class="mono">Barcelona Academy</figcaption></figure><figure class="shot"><img src="img/necaxa-2015.jpg" width="450" height="640" alt="Bruno at 11 holding a tournament certificate" loading="lazy"><figcaption class="mono">Necaxa tournament, 2015</figcaption></figure></div>
+        </li>
+        <li class="stop" data-loc="0">
+          <p class="mono"><b>Age 12</b> · Cancún</p>
+          <h3>Pumas Academy and the Quintana Roo State Team</h3>
+          <p>One year with the Pumas Academy. I made the state team and we finished third in the national tournament</p>
+          <div class="shots"><figure class="shot"><img src="img/third-place-2016.jpg" width="480" height="640" alt="Bruno with a third place plaque and medal" loading="lazy"><figcaption class="mono">Third place, July 2016</figcaption></figure></div>
+        </li>
+        <li class="stop" data-loc="0">
+          <p class="mono"><b>Age 13</b> · Atlante</p>
+          <h3>My First Professional Academy</h3>
+          <p>Atlante was a second division club and the first place that felt like the real thing. It is still my team in Mexico</p>
+          <div class="shots"><figure class="shot"><img src="img/atlante.jpg" width="560" height="560" alt="Bruno at 13 striking a ball in an Atlante shirt" loading="lazy"><figcaption class="mono">Atlante</figcaption></figure></div>
+        </li>
+        <li class="stop" data-loc="5">
+          <p class="mono"><b>Age 13</b> · Buenos Aires, Argentina</p>
+          <h3>A Summer at River Plate</h3>
+          <p>Spent the summer between 13 and 14 playing at River Plate in Buenos Aires</p>
+          <div class="shots"><figure class="shot"><img src="img/river-plate.jpg" width="747" height="560" alt="Bruno and a teammate with three adults at the River Plate training ground" loading="lazy"><figcaption class="mono">River Plate, Buenos Aires</figcaption></figure></div>
+        </li>
+        <li class="stop" data-loc="1">
+          <p class="mono"><b>Age 14</b> · Montverde, Florida</p>
+          <h3>Left Home</h3>
+          <p>Moved to the United States to study at Montverde Academy and play with Orlando City</p>
+          <div class="shots"><figure class="shot"><img src="img/montverde.jpg" width="560" height="560" alt="Team photo of the Montverde Academy soccer team" loading="lazy"><figcaption class="mono">Montverde Academy</figcaption></figure></div>
+        </li>
+        <li class="stop" data-loc="2">
+          <p class="mono"><b>Age 15</b> · San Luis Potosí, Mexico</p>
+          <h3>Atlético San Luis and the National Team</h3>
+          <p>Joined Atlético San Luis and stayed five years. That same year I was called up to Mexico's U15 national team, and I played through the U17s</p>
+          <div class="shots"><figure class="shot"><img src="img/mexico-match.jpg" width="840" height="560" alt="Bruno on the ball in a Mexico national team match" loading="lazy"><figcaption class="mono">Mexico youth national team</figcaption></figure><figure class="shot"><img src="img/mexico-training.jpg" width="838" height="560" alt="National team training session" loading="lazy"><figcaption class="mono">National team training</figcaption></figure></div>
+        </li>
+        <li class="stop" data-loc="2">
+          <p class="mono"><b>Age 18</b> · San Luis Potosí</p>
+          <h3>Professional Debut</h3>
+          <p>Played my first match with the Atlético San Luis first team</p>
+          <div class="shots"><figure class="shot"><img src="img/san-luis-match.jpg" width="560" height="560" alt="Bruno playing for Atlético San Luis" loading="lazy"><figcaption class="mono">Atlético San Luis</figcaption></figure><figure class="shot"><img src="img/san-luis-training.jpg" width="840" height="560" alt="Bruno in training" loading="lazy"><figcaption class="mono">Training</figcaption></figure></div>
+        </li>
+        <li class="stop" data-loc="3">
+          <p class="mono"><b>Age 20</b> · Miami, Florida</p>
+          <h3>Division 1 at FIU</h3>
+          <p>Came to Florida International University to play for the men's soccer team and study Finance and Business Analytics</p>
+          <div class="shots"><figure class="shot"><img src="img/fiu.jpg" width="482" height="640" alt="Bruno in an FIU Panthers training shirt" loading="lazy"><figcaption class="mono">FIU Men's Soccer</figcaption></figure></div>
+        </li>
+        <li class="stop" data-loc="0">
+          <p class="mono"><b>Summer 2025</b> · Cancún, Mexico</p>
+          <h3>A Summer at Grupo Ultra</h3>
+          <p>Went back home for the summer to work in finance at Grupo Ultra in Cancún</p>
+          <div class="shots"><figure class="shot"><img src="img/grupo-ultra.jpg" width="455" height="600" alt="Bruno in a blue Grupo Ultra polo" loading="lazy"><figcaption class="mono">Grupo Ultra, Cancún</figcaption></figure></div>
+        </li>
+        <li class="stop" data-loc="3">
+          <p class="mono"><b>January 2026</b> · Miami</p>
+          <h3>Vice President of Investment Banking</h3>
+          <p>Led weekly sessions on valuation, M&amp;A and modeling at the Phoenician Investment Fund, a student investment organization at FIU</p>
+          <p class="more"><a href="https://fiupif.org/">Website</a><a href="https://www.instagram.com/fiu_pif/">Instagram</a></p>
+          <div class="shots"><figure class="shot"><img src="img/club-group.jpg" width="1003" height="560" alt="Student club members in suits on campus" loading="lazy"><figcaption class="mono">On campus at FIU</figcaption></figure></div>
+        </li>
+        <li class="stop" data-loc="4">
+          <p class="mono"><b>Summer 2026</b> · New York</p>
+          <h3>Insight Partners</h3>
+          <p>Spent the summer as an intern at Insight Partners on the Public Equities Fund, which invests in late stage private and public technology companies</p>
+          <div class="shots"><figure class="shot"><img src="img/insight-office.jpg" width="480" height="640" alt="Bruno at his desk in the office" loading="lazy"><figcaption class="mono">At the office, New York</figcaption></figure></div>
+        </li>
+        <li class="stop" data-loc="3">
+          <p class="mono"><b>August 2026</b> · Miami</p>
+          <h3>Launched the Cryptocurrency and Blockchain Association</h3>
+          <p>FIU's first crypto and blockchain student organization. I founded it in February 2026, we held our first meeting in August, and we grew to more than 40 members</p>
+          <p class="more"><a href="https://www.instagram.com/cba_fiu/">Instagram</a></p>
+          <div class="shots"><figure class="shot"><img src="img/club-event.jpg" width="861" height="560" alt="Bruno with his co-founders after a guest speaker session" loading="lazy"><figcaption class="mono">With my co-founders after a guest speaker</figcaption></figure></div>
+        </li>
+        <li class="stop" data-loc="3">
+          <p class="mono"><b>Fall 2026</b> · Miami</p>
+          <h3>Panther Venture Fund</h3>
+          <p>Founded FIU's first venture capital club. Our first class of 20 analysts starts in Spring 2027</p>
+          <p class="more"><a href="https://www.instagram.com/pantherventurefund/">Instagram</a></p>
+          <div class="shots"><figure class="shot"><img class="logo" src="img/pvf-logo.png" width="360" height="360" alt="Panther Venture Fund logo, an orange eye on navy" loading="lazy"><figcaption class="mono">Panther Venture Fund</figcaption></figure></div>
+        </li>
+        <li class="stop" data-loc="4">
+          <p class="mono"><b>Summer 2027</b> · New York</p>
+          <h3>Back to Insight</h3>
+          <p>Returning to Insight Partners as a Summer Analyst on the investment team</p>
+          <div class="shots"><figure class="shot"><img class="wordmark" src="img/insight-logo.png" width="600" height="206" alt="Insight Partners logo" loading="lazy"></figure></div>
+        </li>
+      </ol>
+      </div>
+      <aside class="jmap" aria-label="Map of the route">
+        <svg id="jsvg" viewBox="0 0 520 600" role="img" aria-label="Map from Mexico to New York showing the cities on the route"></svg>
+        <div class="jcap">
+          <strong id="j-name">Cancún</strong>
+          <span class="mono" id="j-coord">21.16° N, 86.85° W</span>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<style>
+.atlas-top{display:flex;gap:28px 48px;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;margin-bottom:28px}
+.tally{display:flex;gap:36px}
+.tally div{display:grid}
+.tally strong{font-family:var(--display);font-weight:400;font-size:clamp(44px,5vw,64px);line-height:1;font-variant-numeric:tabular-nums}
+#wsvg{width:100%;height:auto;display:block}
+.w-sphere{fill:var(--paper-2);stroke:var(--line)}
+.w-grat{fill:none;stroke:var(--line);stroke-width:.5;vector-effect:non-scaling-stroke}
+.w-land{fill:var(--paper);stroke:var(--ink-soft);stroke-width:.4;vector-effect:non-scaling-stroke}
+.w-been{fill:url(#hatch);stroke:var(--gold);stroke-width:.9;vector-effect:non-scaling-stroke;cursor:pointer;transition:fill .2s}
+.w-been.on{fill:var(--gold)}
+.w-pin{fill:var(--paper);stroke:var(--ink);stroke-width:1.1;pointer-events:none;transition:r .2s}
+.w-pin.on{fill:var(--lapis);stroke:var(--paper);r:6}
+.w-flight{fill:none;stroke:var(--lapis);stroke-width:1.3;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;pointer-events:none}
+.w-plane{fill:var(--lapis);stroke:var(--paper);stroke-width:1;pointer-events:none}
+.note{display:flex;gap:10px 18px;flex-wrap:wrap;align-items:baseline;min-height:2.2em;margin:22px 0 18px;padding-left:14px;border-left:1px solid var(--gold)}
+.note strong{font-family:var(--display);font-weight:400;font-size:26px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:400 12px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink);background:transparent;border:1px solid var(--line);padding:9px 12px;border-radius:2px;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.chip:hover{border-color:var(--gold)}
+.chip.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.cards{display:flex;gap:16px;margin-top:34px;overflow-x:auto;padding-bottom:6px}
+.card{flex:none;margin:0;display:grid;gap:8px;background:none;border:0;padding:0;cursor:pointer;text-align:left;color:inherit}
+.card img{display:block;height:clamp(200px,24vw,280px);width:auto;padding:6px;background:var(--paper-2);border:1px solid var(--line);transition:border-color .25s,transform .25s}
+.card:hover img{transform:translateY(-3px)}
+.card.on img{border-color:var(--gold)}
+</style>
+<section class="folio" id="atlas">
+  <div class="wrap">
+    <div class="atlas-top">
+      <div class="folio-head" style="margin-bottom:0">
+        <p class="mono"><b>The atlas</b></p>
+        <h2>Everywhere I Have Been So Far</h2>
+        <p>Pick a place to see what I remember it for</p>
+      </div>
+      <div class="tally">
+        <div><strong data-count="21">21</strong><span class="mono">Places</span></div>
+        <div><strong data-count="5">5</strong><span class="mono">Continents</span></div>
+      </div>
+    </div>
+    <svg id="wsvg" viewBox="0 0 1000 500" role="img" aria-label="World map with the places Bruno has visited filled in"></svg>
+    <p class="note" aria-live="polite"><strong id="n-name">Mexico</strong><span class="mono" id="n-where">North America</span><span id="n-text">Home. Tacos are the best thing ever.</span></p>
+    <div class="chips" id="chips"></div>
+    <div class="cards" id="cards">
+      <button type="button" class="card" id="card-japan" data-place="japan"><img src="img/japan.jpg" width="948" height="640" alt="Bruno and two friends wearing yukata in Japan" loading="lazy"><span class="mono">Japan</span></button>
+      <button type="button" class="card" id="card-morocco" data-place="morocco"><img src="img/morocco.jpg" width="525" height="700" alt="Bruno in the desert in Morocco with a camel behind him" loading="lazy"><span class="mono">Morocco</span></button>
+      <button type="button" class="card" id="card-netherlands" data-place="netherlands"><img src="img/amsterdam.jpg" width="520" height="700" alt="Bruno as a boy with a family member in Amsterdam, the Rijksmuseum behind them" loading="lazy"><span class="mono">Amsterdam, Netherlands</span></button>
+      <button type="button" class="card" id="card-portugal" data-place="portugal"><img src="img/portugal.jpg" width="525" height="700" alt="Bruno with two family members in front of a palace in Portugal" loading="lazy"><span class="mono">Sintra, Portugal</span></button>
+    </div>
+  </div>
+</section>
+
+<style>
+.fav{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:clamp(28px,4vw,64px)}
+.fav h3{font-size:26px;margin-bottom:6px}
+.fav .sub{margin-bottom:18px;color:var(--ink-soft)}
+.rows{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.rows li{display:flex;justify-content:space-between;gap:16px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--line);transition:padding-left .25s}
+.rows li:hover{padding-left:8px}
+.rows .mono{flex:none;font-variant-numeric:tabular-nums}
+.rows a,.plate a{color:inherit;text-decoration:none;background:linear-gradient(var(--gold),var(--gold)) 0 100%/0 1px no-repeat;transition:background-size .25s}
+.rows a:hover,.plate a:hover{background-size:100% 1px}
+.rows a::after{content:"\2197";font:400 11px var(--mono);margin-left:6px;color:var(--ink-soft)}
+.plate h3 a::after{content:"\2197";font:400 13px var(--mono);margin-left:8px;color:var(--ink-soft)}
+@media (max-width:900px){.fav{grid-template-columns:1fr}}
+</style>
+<section class="folio" id="favorites">
+  <div class="wrap">
+    <div class="folio-head">
+      <p class="mono"><b>Favorites</b></p>
+      <h2>What I Watch, Read, Support and Eat</h2>
+    </div>
+    <div class="fav">
+      <div>
+        <h3>Films</h3>
+        <p class="sub">My favorites, in no particular order. The rest is on <a class="inline" href="https://letterboxd.com/bral_4/">my Letterboxd</a></p>
+        <ul class="rows">
+          <li><span><a href="https://en.wikipedia.org/w/index.php?search=Dune%3A%20Part%20Two&amp;go=Go">Dune: Part Two</a></span><span class="mono">2024</span></li>
+          <li><span><a href="https://en.wikipedia.org/w/index.php?search=Forrest%20Gump&amp;go=Go">Forrest Gump</a></span><span class="mono">1994</span></li>
+          <li><span><a href="https://en.wikipedia.org/w/index.php?search=Isle%20of%20Dogs%20%28film%29&amp;go=Go">Isle of Dogs</a></span><span class="mono">2018</span></li>
+          <li><span><a href="https://en.wikipedia.org/w/index.php?search=Fantastic%20Mr.%20Fox%20%28film%29&amp;go=Go">Fantastic Mr. Fox</a></span><span class="mono">2009</span></li>
+          <li><span><a href="https://en.wikipedia.org/w/index.php?search=Hereditary%20%28film%29&amp;go=Go">Hereditary</a></span><span class="mono">2018</span></li>
+          <li><span><a href="https://en.wikipedia.org/w/index.php?search=Spirited%20Away&amp;go=Go">Spirited Away</a></span><span class="mono">2001</span></li>
+          <li><span><a href="https://en.wikipedia.org/w/index.php?search=Project%20Hail%20Mary%20%28film%29&amp;go=Go">Project Hail Mary</a></span><span class="mono">2026</span></li>
+          <li><span><a href="https://en.wikipedia.org/w/index.php?search=We%20Are%20the%20Nobles&amp;go=Go">Nosotros los Nobles</a></span><span class="mono">2013</span></li>
+          <li><span><a href="https://en.wikipedia.org/w/index.php?search=How%20to%20Lose%20a%20Guy%20in%2010%20Days&amp;go=Go">How to Lose a Guy in 10 Days</a></span><span class="mono">2003</span></li>
+          <li><span><a href="https://en.wikipedia.org/w/index.php?search=The%20Notebook&amp;go=Go">The Notebook</a></span><span class="mono">2004</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Anime</h3>
+        <ul class="rows" style="margin-top:14px">
+          <li><span><a href="https://en.wikipedia.org/w/index.php?search=Attack%20on%20Titan&amp;go=Go">Attack on Titan</a></span></li>
+          <li><span><a href="https://en.wikipedia.org/w/index.php?search=Hunter%20%C3%97%20Hunter&amp;go=Go">Hunter x Hunter</a></span></li>
+          <li><span><a href="https://en.wikipedia.org/w/index.php?search=Blue%20Lock&amp;go=Go">Blue Lock</a></span></li>
+          <li><span><a href="https://en.wikipedia.org/w/index.php?search=Vinland%20Saga%20%28TV%20series%29&amp;go=Go">Vinland Saga</a></span></li>
+          <li><span><a href="https://en.wikipedia.org/w/index.php?search=Re%3AZero&amp;go=Go">Re:Zero</a></span></li>
+          <li><span><a href="https://en.wikipedia.org/w/index.php?search=Jujutsu%20Kaisen&amp;go=Go">Jujutsu Kaisen</a></span></li>
+          <li><span><a href="https://en.wikipedia.org/w/index.php?search=Horimiya&amp;go=Go">Horimiya</a></span></li>
+          <li><span><a href="https://en.wikipedia.org/w/index.php?search=A%20Silent%20Voice%20%28film%29&amp;go=Go">A Silent Voice</a></span><span class="mono">Film</span></li>
+        </ul>
+        <h3 style="margin-top:34px">Teams</h3>
+        <ul class="rows" style="margin-top:14px">
+          <li><span><a href="https://www.fcbarcelona.com/">FC Barcelona</a></span><span class="mono">Soccer</span></li>
+          <li><span><a href="https://en.wikipedia.org/w/index.php?search=Atlante%20F.C.&amp;go=Go">Atlante</a></span><span class="mono">Soccer, Mexico</span></li>
+          <li><span><a href="https://www.nba.com/knicks">New York Knicks</a></span><span class="mono">Basketball</span></li>
+          <li><span><a href="https://www.steelers.com/">Pittsburgh Steelers</a></span><span class="mono">Football</span></li>
+          <li><span>Golf</span><span class="mono">Learning, badly</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Books</h3>
+        <ul class="rows" style="margin-top:14px">
+          <li><span><a href="https://en.wikipedia.org/w/index.php?search=Dune%20%28novel%29&amp;go=Go">Dune</a></span><span class="mono">Frank Herbert</span></li>
+          <li><span><a href="https://en.wikipedia.org/w/index.php?search=Sapiens%3A%20A%20Brief%20History%20of%20Humankind&amp;go=Go">Sapiens</a></span><span class="mono">Yuval Noah Harari</span></li>
+          <li><span><a href="https://en.wikipedia.org/w/index.php?search=Liar%27s%20Poker&amp;go=Go">Liar's Poker</a></span><span class="mono">Michael Lewis</span></li>
+          <li><span><a href="https://en.wikipedia.org/w/index.php?search=The%20Bitcoin%20Standard&amp;go=Go">The Bitcoin Standard</a></span><span class="mono">Saifedean Ammous</span></li>
+          <li><span><a href="https://en.wikipedia.org/w/index.php?search=The%2048%20Laws%20of%20Power&amp;go=Go">The 48 Laws of Power</a></span><span class="mono">Robert Greene</span></li>
+          <li><span><a href="https://en.wikipedia.org/w/index.php?search=Atomic%20Habits&amp;go=Go">Atomic Habits</a></span><span class="mono">James Clear</span></li>
+        </ul>
+        <h3 style="margin-top:34px">The Table</h3>
+        <p class="sub">The dishes I love most</p>
+        <ul class="rows">
+          <li><span>Tacos</span><span class="mono">Mexico</span></li>
+          <li><span>Sushi</span><span class="mono">Japan</span></li>
+          <li><span>Pizza</span><span class="mono">Italy</span></li>
+          <li><span>Gnocchi</span><span class="mono">Italy</span></li>
+          <li><span>Choripán</span><span class="mono">Argentina</span></li>
+          <li><span>Alfajores</span><span class="mono">Argentina</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.plates{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.plate{display:grid;gap:6px;align-content:start;padding:22px 22px 20px;border:1px solid var(--line);border-top:2px solid var(--gold);background:var(--paper-2);transition:border-color .25s,transform .25s}
+.plate:hover{border-color:var(--gold);transform:translateY(-3px)}
+.plate{will-change:transform}
+.plate h3{font-size:clamp(24px,2.4vw,30px);line-height:1.12}
+.plate .by{font-style:italic;font-size:19px}
+.plate .mono{margin-top:8px}
+@media (max-width:900px){.plates{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.plates{grid-template-columns:1fr}}
+</style>
+<section class="folio" id="gallery">
+  <div class="wrap">
+    <div class="folio-head">
+      <p class="mono"><b>The gallery</b></p>
+      <h2>Paintings I Keep Coming Back To</h2>
+    </div>
+    <ol class="plates">
+      <li class="plate"><h3><a href="https://en.wikipedia.org/wiki/The_Garden_of_Earthly_Delights">The Garden of Earthly Delights, Hell</a></h3><p class="by">Hieronymus Bosch</p><p class="mono">1490 to 1510</p></li>
+      <li class="plate"><h3><a href="https://en.wikipedia.org/wiki/Wanderer_above_the_Sea_of_Fog">Wanderer Above the Sea of Fog</a></h3><p class="by">Caspar David Friedrich</p><p class="mono">About 1818</p></li>
+      <li class="plate"><h3><a href="https://wellcomecollection.org/works/pp9a7w9r">The Fall of Babylon</a></h3><p class="by">John Martin</p><p class="mono">1819</p></li>
+      <li class="plate"><h3><a href="https://en.wikipedia.org/wiki/Impression,_Sunrise">Impression, Sunrise</a></h3><p class="by">Claude Monet</p><p class="mono">1872</p></li>
+      <li class="plate"><h3><a href="https://historia-arte.com/obras/hipnosis">Hypnose</a></h3><p class="by">Sascha Schneider</p><p class="mono">1904</p></li>
+      <li class="plate"><h3><a href="https://en.wikipedia.org/wiki/The_Kiss_(Klimt)">The Kiss</a></h3><p class="by">Gustav Klimt</p><p class="mono">1907 to 1908</p></li>
+      <li class="plate"><h3><a href="https://arthur.io/art/rene-magritte/the-art-of-conversation">The Art of Conversation</a></h3><p class="by">René Magritte</p><p class="mono">1950</p></li>
+      <li class="plate"><h3><a href="https://www.centrepompidou.fr/en/ressources/oeuvre/cKagoa">Anthropometry of the Blue Period</a></h3><p class="by">Yves Klein</p><p class="mono">1960</p></li>
+      <li class="plate"><h3><a href="https://www.reddit.com/r/museum/comments/qq0zb7/merab_abramishvili_black_panther_2005_2000_1293/">Black Panther</a></h3><p class="by">Merab Abramishvili</p><p class="mono">2005</p></li>
+    </ol>
+  </div>
+</section>
+
+<style>
+.pitch{position:relative;border:1px solid var(--line);background:var(--paper-2)}
+#ball{display:block;width:100%;height:320px;touch-action:none;cursor:pointer}
+.score{position:absolute;top:16px;left:18px;display:flex;align-items:baseline;gap:10px;pointer-events:none}
+.score strong{font:400 34px/1 var(--display);font-variant-numeric:tabular-nums;margin-right:16px}
+.lightbox{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:clamp(16px,4vw,48px);background:#0B0D13FA}
+.lightbox[hidden]{display:none}
+.lightbox figure{margin:0;display:grid;gap:14px;justify-items:center;max-width:100%}
+.lightbox img{display:block;max-width:100%;max-height:78vh;width:auto;height:auto}
+.lightbox figcaption{color:#EAE3D1}
+.lb-close{position:absolute;top:18px;right:18px;font:500 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#EAE3D1;background:transparent;border:1px solid #EAE3D180;padding:12px 16px;cursor:pointer}
+</style>
+<section class="folio" id="play">
+  <div class="wrap">
+    <div class="folio-head">
+      <p class="mono"><b>Extra time</b></p>
+      <h2>How Many Touches Can You Get</h2>
+      <p>Click or tap the ball to keep it in the air</p>
+    </div>
+    <div class="pitch">
+      <canvas id="ball" role="img" aria-label="A soccer ball you keep in the air by clicking it"></canvas>
+      <div class="score"><span class="mono">Touches</span><strong id="g-now">0</strong><span class="mono">Best</span><strong id="g-best">0</strong></div>
+    </div>
+  </div>
+</section>
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Photo, larger view">
+  <button type="button" class="lb-close" id="lb-close">Close</button>
+  <figure><img id="lb-img" alt=""><figcaption class="mono" id="lb-cap"></figcaption></figure>
+</div>
+
+<style>
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:clamp(28px,5vw,80px);align-items:start}
+.contact .folio-head{margin-bottom:0}
+.addr{font:500 15px var(--mono);letter-spacing:.02em;word-break:break-all}
+.links{display:flex;gap:18px;flex-wrap:wrap;margin-top:6px}
+form{display:grid;gap:18px}
+.field{display:grid;gap:6px}
+.field label{font:400 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft)}
+.field input,.field textarea{font:400 19px/1.4 var(--body);color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--ink-soft);padding:8px 0;border-radius:0;width:100%}
+.field textarea{min-height:130px;resize:vertical;border:1px solid var(--ink-soft);padding:10px 12px}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 1px 0 var(--gold)}
+.actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.btn{font:500 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;text-decoration:none;padding:15px 20px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer;border-radius:2px;transition:background .2s,color .2s}
+.btn:hover{background:var(--gold);border-color:var(--gold);color:var(--paper)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:transparent;color:var(--gold-text);border-color:var(--gold)}
+#c-status{color:var(--ink-soft);font-size:16px;min-height:1.5em}
+footer{border-top:1px solid var(--line);padding:26px 0 40px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media (max-width:860px){.contact{grid-template-columns:1fr}}
+</style>
+<section class="folio" id="contact">
+  <div class="wrap contact">
+    <div class="folio-head">
+      <p class="mono"><b>Contact</b></p>
+      <h2>Always Down to Talk</h2>
+      <p>Investing, soccer, a film I should watch, or a place I should eat. Or just say hi. I love meeting new people and I am always down to make a new friend</p>
+      <p>Write your message here and it opens in your email app, ready to send</p>
+      <p class="addr" id="c-addr">brunoalcocermalpassi@gmail.com</p>
+      <div class="links">
+        <a href="https://www.linkedin.com/in/brunoalcocerm">LinkedIn</a>
+        <a href="https://www.instagram.com/brunoalcocer_/">Instagram</a>
+        <a href="https://letterboxd.com/bral_4/">Letterboxd</a>
+      </div>
+    </div>
+    <form id="c-form" novalidate>
+      <div class="field"><label for="c-name">Your name</label><input id="c-name" name="name" autocomplete="name"></div>
+      <div class="field"><label for="c-subject">Subject</label><input id="c-subject" name="subject"></div>
+      <div class="field"><label for="c-message">Message</label><textarea id="c-message" name="message"></textarea></div>
+      <div class="actions">
+        <a class="btn" id="c-send" href="mailto:brunoalcocermalpassi@gmail.com">Open in email app</a>
+        <button class="btn ghost" type="button" id="c-copy">Copy message</button>
+      </div>
+      <p id="c-status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+<footer>
+  <div class="wrap">
+    <span class="mono">© 2026 Bruno Alcocer</span>
+    <span class="mono">Cancún · Miami · New York</span>
+  </div>
+</footer>
+
+<script src="atlas.js"></script>
+<script>
+(function(){
+  const NS = "http://www.w3.org/2000/svg";
+  const el = (tag, attrs, parent) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); if (parent) parent.appendChild(n); return n; };
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const A = window.ATLAS;
+
+  /* ---------- Journey: the route draws as you scroll ---------- */
+  const stops = [...document.querySelectorAll("#stops .stop")];
+  const locs = stops.map(s => +s.dataset.loc);
+  const rail = document.getElementById("rail");
+  const jName = document.getElementById("j-name"), jCoord = document.getElementById("j-coord");
+  let arcs = [], cityEls = [], ring = null, setView = () => {}, VIEWS = null;
+  // where each city name sits next to its dot, in screen pixels: Cancún, Montverde, San Luis Potosí, Miami, New York, Buenos Aires
+  const LABELS = [[11, 5, "start"], [-11, -8, "end"], [-8, 21, "start"], [12, 6, "start"], [-12, 4, "end"], [12, 5, "start"]];
+  const narrowMap = matchMedia("(max-width: 860px)");
+
+  if (A) {
+    const J = A.journey, svg = document.getElementById("jsvg");
+    el("path", { class: "j-land", d: J.land }, svg);
+    // one arc for every move between two different cities
+    let bend = 1;
+    for (let i = 1; i < locs.length; i++) {
+      if (locs[i] === locs[i - 1]) continue;
+      const p = J.cities[locs[i - 1]], q = J.cities[locs[i]];
+      const mx = (p.x + q.x) / 2, my = (p.y + q.y) / 2, dx = q.x - p.x, dy = q.y - p.y;
+      const cx = mx - dy * 0.22 * bend, cy = my + dx * 0.22 * bend;
+      bend = -bend;
+      const path = el("path", { class: "j-arc", pathLength: 1, d: `M${p.x},${p.y} Q${cx.toFixed(1)},${cy.toFixed(1)} ${q.x},${q.y}` }, svg);
+      arcs.push({ at: i, path });
+    }
+    ring = el("circle", { class: "j-ring" }, svg);
+    J.cities.forEach((c, i) => {
+      // Montverde, San Luis Potosí and Miami sit close together, so their names hide in the wide view
+      const g = el("g", { class: i >= 1 && i <= 3 ? "j-city minor" : "j-city" }, svg);
+      const dot = el("circle", { cx: c.x, cy: c.y }, g);
+      const [dx, dy, anchor] = LABELS[i] || [11, 4, "start"];
+      const t = el("text", { "text-anchor": anchor }, g);
+      t.textContent = c.name;
+      cityEls.push({ g, dot, t, c, dx, dy });
+    });
+    // Two views: Mexico to New York up close, and the whole Americas for the summer in Buenos Aires.
+    // Dots, labels and lines are sized in screen pixels, so they are rescaled whenever the view moves.
+    VIEWS = { near: J.focus, wide: [0, 0, J.w, J.h] };
+    let view = VIEWS.near.slice(), anim = 0;
+    const paint = () => {
+      const k = view[2] / J.w;
+      svg.setAttribute("viewBox", view.map(v => v.toFixed(2)).join(" "));
+      cityEls.forEach(o => {
+        o.dot.setAttribute("r", (o.g.classList.contains("here") ? 7 : 4.5) * k);
+        o.dot.style.strokeWidth = 1.2 * k;
+        o.t.setAttribute("x", o.c.x + o.dx * k); o.t.setAttribute("y", o.c.y + o.dy * k);
+        o.t.style.fontSize = 13 * k + "px"; o.t.style.strokeWidth = 4 * k + "px";
+      });
+      arcs.forEach(a => { a.path.style.strokeWidth = 2 * k; });
+      ring.setAttribute("r", 9 * k); ring.style.strokeWidth = k;
+    };
+    setView = (target) => {
+      cancelAnimationFrame(anim);
+      const from = view.slice(), t0 = performance.now();
+      const same = from.every((v, n) => Math.abs(v - target[n]) < 0.01), ms = reduce || same ? 0 : 900;
+      const step = (now) => {
+        const p = ms ? Math.min(1, (now - t0) / ms) : 1, e = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+        view = from.map((v, n) => v + (target[n] - v) * e);
+        paint();
+        if (p < 1) anim = requestAnimationFrame(step);
+      };
+      step(t0);
+    };
+    paint();
+  }
+
+  let active = -1;
+  function setActive(i) {
+    if (i === active) return;
+    active = i;
+    stops.forEach((s, k) => { s.classList.toggle("on", k === i); s.classList.toggle("past", k < i); });
+    const first = stops[0], cur = stops[i];
+    rail.style.height = Math.max(0, cur.offsetTop - first.offsetTop + 8) + "px";
+    if (!A) return;
+    const whole = narrowMap.matches, m = whole ? stops.length - 1 : i;
+    arcs.forEach(a => a.path.classList.toggle("drawn", m >= a.at));
+    const seen = new Set(locs.slice(0, m + 1));
+    cityEls.forEach((o, k) => { o.g.classList.toggle("seen", seen.has(k)); o.g.classList.toggle("here", !whole && k === locs[i]); });
+    const c = A.journey.cities[locs[i]];
+    const wide = whole || !!c.far;
+    document.getElementById("jsvg").classList.toggle("wide", wide);
+    setView(wide ? VIEWS.wide : VIEWS.near);
+    ring.setAttribute("cx", c.x); ring.setAttribute("cy", c.y);
+    ring.style.display = whole ? "none" : "";
+    jName.textContent = whole ? "Cancún to New York" : c.name;
+    jCoord.textContent = whole ? "Six cities" : c.coord;
+  }
+  function onScroll() {
+    const mark = innerHeight * 0.55;
+    let i = 0;
+    stops.forEach((s, k) => { if (s.getBoundingClientRect().top < mark) i = k; });
+    setActive(i);
+  }
+  let ticking = false;
+  addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; onScroll(); }); } }, { passive: true });
+  addEventListener("resize", () => { active = -1; onScroll(); });
+  onScroll();
+
+  /* ---------- Atlas: the places I have been ---------- */
+  const PLACES = {
+    mexico: ["North America", "Home. Tacos are the best thing ever"],
+    usa: ["North America", "Where I live now. Florida for school, New York for work"],
+    guatemala: ["North America", "Beautiful"],
+    costarica: ["North America", ""],
+    argentina: ["South America", "A summer at River Plate. Choripán and alfajores"],
+    brazil: ["South America", ""], peru: ["South America", ""], chile: ["South America", ""], uruguay: ["South America", ""],
+    england: ["Europe", ""], scotland: ["Europe", ""], ireland: ["Europe", ""],
+    spain: ["Europe", ""], italy: ["Europe", "Pizza and gnocchi"], france: ["Europe", ""],
+    netherlands: ["Europe", ""], germany: ["Europe", ""], portugal: ["Europe", ""], greece: ["Europe", ""],
+    morocco: ["Africa", ""], japan: ["Asia", "Sushi, my favorite food"],
+  };
+  if (A) {
+    const Wd = A.world, svg = document.getElementById("wsvg");
+    const defs = el("defs", {}, svg);
+    const pat = el("pattern", { id: "hatch", width: 4, height: 4, patternUnits: "userSpaceOnUse", patternTransform: "rotate(45)" }, defs);
+    el("rect", { width: 4, height: 4, fill: "var(--paper)" }, pat);
+    el("line", { x1: 0, y1: 0, x2: 0, y2: 4, stroke: "var(--gold)", "stroke-width": 1.6 }, pat);
+    el("path", { class: "w-sphere", d: Wd.outline }, svg);
+    el("path", { class: "w-grat", d: Wd.graticule }, svg);
+    el("path", { class: "w-land", d: Wd.land }, svg);
+    const shapes = Wd.visited.map(v => ({ ids: v.ids, node: el("path", { class: "w-been", d: v.d }, svg) }));
+    const flight = el("g", {}, svg);   // sits under the pins
+    const pins = {}, chips = {};
+    Wd.pins.forEach(p => { pins[p.id] = el("circle", { class: "w-pin", cx: p.x, cy: p.y, r: 3.2 }, svg); });
+    const home = Wd.pins.find(x => x.id === "mexico");
+    let flying = 0, flownTo = "";
+    function fly(p) {
+      if (p.id === flownTo) return;
+      flownTo = p.id; cancelAnimationFrame(flying); flight.replaceChildren();
+      if (p.id === home.id) return;
+      const d = Math.hypot(p.x - home.x, p.y - home.y), mx = (home.x + p.x) / 2, my = Math.min(home.y, p.y) - d * 0.28;
+      const path = el("path", { class: "w-flight", pathLength: 1, d: `M${home.x},${home.y} Q${mx.toFixed(1)},${my.toFixed(1)} ${p.x},${p.y}` }, flight);
+      if (reduce) { path.style.strokeDashoffset = 0; return; }
+      const plane = el("circle", { class: "w-plane", r: 3.4 }, flight), len = path.getTotalLength(), t0 = performance.now();
+      const step = now => {
+        const k = Math.min(1, (now - t0) / 900), e = 1 - Math.pow(1 - k, 3), pt = path.getPointAtLength(len * e);
+        path.style.strokeDashoffset = 1 - e; plane.setAttribute("cx", pt.x); plane.setAttribute("cy", pt.y);
+        if (k < 1) flying = requestAnimationFrame(step); else plane.remove();
+      };
+      flying = requestAnimationFrame(step);
+    }
+    const chipBox = document.getElementById("chips");
+    const nName = document.getElementById("n-name"), nWhere = document.getElementById("n-where"), nText = document.getElementById("n-text");
+    function pick(id) {
+      const p = Wd.pins.find(x => x.id === id); if (!p) return;
+      nName.textContent = p.name; nWhere.textContent = PLACES[id][0]; nText.textContent = PLACES[id][1];
+      shapes.forEach(s => s.node.classList.toggle("on", s.ids.includes(id)));
+      for (const k in pins) pins[k].classList.toggle("on", k === id);
+      for (const k in chips) { chips[k].classList.toggle("on", k === id); chips[k].setAttribute("aria-pressed", k === id); }
+      document.querySelectorAll("#cards .card").forEach(c => c.classList.toggle("on", c.dataset.place === id));
+      fly(p);
+    }
+    Wd.pins.forEach(p => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "chip"; b.textContent = p.name; b.id = "chip-" + p.id;
+      b.addEventListener("click", () => pick(p.id));
+      b.addEventListener("mouseenter", () => pick(p.id));
+      b.addEventListener("focus", () => pick(p.id));
+      chipBox.appendChild(b); chips[p.id] = b;
+    });
+    shapes.forEach(s => {
+      s.node.addEventListener("mouseenter", () => pick(s.ids[0]));
+      s.node.addEventListener("click", () => pick(s.ids[0]));
+    });
+    document.querySelectorAll("#cards .card").forEach(c => c.addEventListener("click", () => pick(c.dataset.place)));
+    pick("mexico");
+  }
+
+  /* ---------- Numbers count up the first time they are seen ---------- */
+  if (!reduce && "IntersectionObserver" in window) {
+    const io = new IntersectionObserver(es => es.forEach(en => {
+      if (!en.isIntersecting) return;
+      io.unobserve(en.target);
+      const node = en.target, end = +node.dataset.count, t0 = performance.now();
+      const tick = now => { const k = Math.min(1, (now - t0) / 900); node.textContent = Math.round(end * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(tick); };
+      requestAnimationFrame(tick);
+    }), { threshold: 0.6 });
+    document.querySelectorAll("[data-count]").forEach(n => io.observe(n));
+  }
+
+  /* ---------- Photos open larger ---------- */
+  const lb = document.getElementById("lightbox"), lbImg = document.getElementById("lb-img"), lbCap = document.getElementById("lb-cap");
+  let lbFrom = null;
+  const closeLb = () => { lb.hidden = true; lbImg.removeAttribute("src"); if (lbFrom) lbFrom.focus(); };
+  document.querySelectorAll(".shot img:not(.logo):not(.wordmark)").forEach(img => {
+    img.classList.add("zoom"); img.tabIndex = 0; img.setAttribute("role", "button");
+    const open = () => {
+      const cap = img.parentElement.querySelector("figcaption");
+      lbFrom = img; lbImg.src = img.currentSrc || img.src; lbImg.alt = img.alt; lbCap.textContent = cap ? cap.textContent : "";
+      lb.hidden = false; document.getElementById("lb-close").focus();
+    };
+    img.addEventListener("click", open);
+    img.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
+  });
+  document.getElementById("lb-close").addEventListener("click", closeLb);
+  lb.addEventListener("click", e => { if (e.target === lb) closeLb(); });
+  addEventListener("keydown", e => { if (e.key === "Escape" && !lb.hidden) closeLb(); });
+
+  /* ---------- Gallery plates lean toward the pointer ---------- */
+  if (!reduce && matchMedia("(hover: hover)").matches) {
+    document.querySelectorAll(".plate").forEach(pl => {
+      pl.addEventListener("pointermove", e => {
+        const r = pl.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+        pl.style.transform = `perspective(800px) rotateX(${(-y * 6).toFixed(2)}deg) rotateY(${(x * 7).toFixed(2)}deg) translateY(-3px)`;
+      });
+      pl.addEventListener("pointerleave", () => { pl.style.transform = ""; });
+    });
+  }
+
+  /* ---------- Extra time: keep the ball in the air ---------- */
+  (function () {
+    const c = document.getElementById("ball"); if (!c) return;
+    const g = c.getContext("2d"), nowEl = document.getElementById("g-now"), bestEl = document.getElementById("g-best");
+    const R = 26, GRAVITY = 1500, b = { x: 0, y: 0, vx: 0, vy: 0, a: 0, va: 0, live: false };
+    let W = 0, H = 0, last = 0, touches = 0, best = 0;
+    try { best = +localStorage.getItem("ba-juggle-best") || 0; } catch (err) {}
+    bestEl.textContent = best;
+    const floor = () => H - 22;
+    function draw() {
+      const cs = getComputedStyle(document.documentElement), ink = cs.getPropertyValue("--ink").trim(), gold = cs.getPropertyValue("--gold").trim(), paper = cs.getPropertyValue("--paper").trim();
+      g.clearRect(0, 0, W, H);
+      g.strokeStyle = ink; g.lineWidth = 1; g.globalAlpha = 0.35;
+      g.beginPath(); g.moveTo(0, floor() + 0.5); g.lineTo(W, floor() + 0.5); g.stroke();
+      const up = Math.max(0, floor() - R - b.y), sh = Math.max(0.25, 1 - up / 260);
+      g.globalAlpha = 0.18 * sh; g.fillStyle = ink; g.beginPath(); g.ellipse(b.x, floor() + 3, R * sh, 4 * sh, 0, 0, 7); g.fill();
+      g.globalAlpha = 1; g.save(); g.translate(b.x, b.y); g.rotate(b.a);
+      g.fillStyle = paper; g.strokeStyle = ink; g.lineWidth = 1.5; g.beginPath(); g.arc(0, 0, R, 0, 7); g.fill(); g.stroke();
+      g.fillStyle = ink; g.beginPath();
+      for (let k = 0; k < 5; k++) { const t = -Math.PI / 2 + k * 2 * Math.PI / 5; g[k ? "lineTo" : "moveTo"](Math.cos(t) * R * 0.38, Math.sin(t) * R * 0.38); }
+      g.closePath(); g.fill(); g.lineWidth = 1.2;
+      for (let k = 0; k < 5; k++) { const t = -Math.PI / 2 + k * 2 * Math.PI / 5; g.beginPath(); g.moveTo(Math.cos(t) * R * 0.38, Math.sin(t) * R * 0.38); g.lineTo(Math.cos(t) * R * 0.97, Math.sin(t) * R * 0.97); g.stroke(); }
+      g.restore();
+      if (!b.live) { g.strokeStyle = gold; g.lineWidth = 1; g.beginPath(); g.arc(b.x, b.y, R + 8, 0, 7); g.stroke(); }
+    }
+    function fit() {
+      const r = c.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2);
+      W = r.width; H = r.height; c.width = Math.round(W * d); c.height = Math.round(H * d); g.setTransform(d, 0, 0, d, 0, 0);
+      if (!b.live) { b.x = W / 2; b.y = floor() - R; }
+      draw();
+    }
+    function step(ts) {
+      const dt = Math.min(0.032, (ts - last) / 1000 || 0.016); last = ts;
+      b.vy += GRAVITY * dt; b.x += b.vx * dt; b.y += b.vy * dt; b.a += b.va * dt;
+      if (b.x < R) { b.x = R; b.vx = -b.vx * 0.8; }
+      if (b.x > W - R) { b.x = W - R; b.vx = -b.vx * 0.8; }
+      if (b.y < R) { b.y = R; b.vy = Math.abs(b.vy) * 0.6; }
+      if (b.y > floor() - R) {
+        b.y = floor() - R;
+        if (touches) { touches = 0; nowEl.textContent = 0; }   // the ball touched the ground, so the count starts over
+        if (Math.abs(b.vy) < 130) { b.live = false; b.vx = b.vy = b.va = 0; draw(); return; }
+        b.vy = -b.vy * 0.45; b.vx *= 0.7; b.va *= 0.6;
+      }
+      draw(); requestAnimationFrame(step);
+    }
+    c.addEventListener("pointerdown", e => {
+      const r = c.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+      if (Math.hypot(x - b.x, y - b.y) > R * 1.9) return;
+      e.preventDefault();
+      touches++; nowEl.textContent = touches;
+      if (touches > best) { best = touches; bestEl.textContent = best; try { localStorage.setItem("ba-juggle-best", best); } catch (err) {} }
+      b.vy = -640; b.vx = (b.x - x) * 9 + b.vx * 0.3; b.va = b.vx / R;
+      if (!b.live) { b.live = true; last = performance.now(); requestAnimationFrame(step); }
+    });
+    addEventListener("resize", fit);
+    new MutationObserver(draw).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    matchMedia("(prefers-color-scheme: dark)").addEventListener("change", draw);
+    fit();
+  })();
+
+  /* ---------- Contact: compose the email ---------- */
+  const TO = "brunoalcocermalpassi@gmail.com";
+  const f = { name: document.getElementById("c-name"), subject: document.getElementById("c-subject"), message: document.getElementById("c-message") };
+  const send = document.getElementById("c-send"), status = document.getElementById("c-status");
+  const body = () => f.message.value.trim() + (f.name.value.trim() ? "\n\n" + f.name.value.trim() : "");
+  function sync() {
+    send.href = "mailto:" + TO + "?subject=" + encodeURIComponent(f.subject.value.trim()) + "&body=" + encodeURIComponent(body());
+  }
+  Object.values(f).forEach(i => i.addEventListener("input", sync));
+  document.getElementById("c-form").addEventListener("submit", e => e.preventDefault());
+  send.addEventListener("click", () => { sync(); status.textContent = "If your email app did not open, copy the message and send it to " + TO + "."; });
+  document.getElementById("c-copy").addEventListener("click", async () => {
+    const text = "To: " + TO + "\nSubject: " + f.subject.value.trim() + "\n\n" + body();
+    try { await navigator.clipboard.writeText(text); status.textContent = "Copied. Paste it into an email to " + TO + "."; }
+    catch (err) { status.textContent = "Copying is blocked here. Select the text and copy it by hand."; }
+  });
+  sync();
+
+  /* ---------- Opening drawing: compass geometry over engraved dunes ---------- */
+  const cv = document.getElementById("sky"), ctx = cv.getContext("2d"), hero = cv.parentElement;
+  let w = 0, h = 0, duneH = 200, col = {};
+  // pointer position over the opening, eased so the drawing leans toward it
+  const ptr = { x: 0, y: 0, tx: 0, ty: 0, mx: 0, lift: 0, on: false };
+  if (!reduce) {
+    hero.addEventListener("pointermove", e => { const r = hero.getBoundingClientRect(); ptr.mx = e.clientX - r.left; ptr.tx = ptr.mx / r.width * 2 - 1; ptr.ty = (e.clientY - r.top) / r.height * 2 - 1; ptr.on = true; });
+    hero.addEventListener("pointerleave", () => { ptr.tx = ptr.ty = 0; ptr.on = false; });
+  }
+  function readColors() {
+    const s = getComputedStyle(document.documentElement);
+    col = { paper: s.getPropertyValue("--paper").trim(), ink: s.getPropertyValue("--ink").trim(), gold: s.getPropertyValue("--gold").trim() };
+  }
+  function size() {
+    const r = hero.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2);
+    w = r.width; h = r.height;
+    cv.width = Math.round(w * d); cv.height = Math.round(h * d);
+    ctx.setTransform(d, 0, 0, d, 0, 0);
+    duneH = parseFloat(getComputedStyle(hero).paddingBottom) || 200;
+  }
+  function frame(ms) {
+    const t = ms / 1000;
+    ctx.clearRect(0, 0, w, h);
+    // compass: circles, two squares and a slow tick ring
+    const narrow = w < 760;
+    ptr.x += (ptr.tx - ptr.x) * 0.06; ptr.y += (ptr.ty - ptr.y) * 0.06; ptr.lift += ((ptr.on ? 1 : 0) - ptr.lift) * 0.08;
+    const cx = (narrow ? w * 0.86 : w * 0.76) - ptr.x * 18, cy = (narrow ? h * 0.3 : (h - duneH) * 0.5) - ptr.y * 12;
+    const R = narrow ? w * 0.42 : Math.min(w * 0.26, (h - duneH) * 0.46);
+    ctx.lineWidth = 1; ctx.strokeStyle = col.ink;
+    ctx.globalAlpha = narrow ? 0.12 : 0.2;
+    ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.stroke();
+    ctx.beginPath(); ctx.arc(cx, cy, R * 0.62, 0, 7); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(cx - R * 1.25, cy); ctx.lineTo(cx + R * 1.25, cy); ctx.moveTo(cx, cy - R * 1.25); ctx.lineTo(cx, cy + R * 1.25); ctx.stroke();
+    for (let k = 0; k < 2; k++) {
+      const a = t * 0.02 + ptr.x * 0.25 + k * Math.PI / 4;
+      ctx.beginPath();
+      for (let j = 0; j < 4; j++) { const b = a + j * Math.PI / 2; ctx[j ? "lineTo" : "moveTo"](cx + Math.cos(b) * R, cy + Math.sin(b) * R); }
+      ctx.closePath(); ctx.stroke();
+    }
+    for (let j = 0; j < 72; j++) {
+      const b = -t * 0.015 - ptr.x * 0.35 + j * Math.PI / 36, r1 = R * 1.07, r2 = R * (j % 6 ? 1.1 : 1.15);
+      ctx.beginPath(); ctx.moveTo(cx + Math.cos(b) * r1, cy + Math.sin(b) * r1); ctx.lineTo(cx + Math.cos(b) * r2, cy + Math.sin(b) * r2); ctx.stroke();
+    }
+    // the sun travels the outer circle
+    const sa = -1.1 + t * 0.04 + ptr.x * 0.9;
+    ctx.globalAlpha = narrow ? 0.6 : 0.95; ctx.fillStyle = col.gold;
+    ctx.beginPath(); ctx.arc(cx + Math.cos(sa) * R, cy + Math.sin(sa) * R, Math.max(5, R * 0.035), 0, 7); ctx.fill();
+    // dunes: stacked ridge lines, nearest drawn last so each one hides the ones behind it
+    const N = 20, top = h - duneH * 0.86;
+    for (let i = 0; i < N; i++) {
+      const p = i / (N - 1), base = top + p * p * duneH * 0.84 + i * 2, amp = 9 + p * 30;
+      ctx.beginPath(); ctx.moveTo(-10, h + 10);
+      for (let x = -10; x <= w + 10; x += 8) {
+        const swell = ptr.lift * (8 + p * 26) * Math.exp(-Math.pow((x - ptr.mx) / 170, 2));
+        const y = base - swell + Math.sin(x * 0.0034 + i * 0.42 + t * 0.05) * amp + Math.sin(x * 0.0093 - i * 0.27 + t * 0.03) * amp * 0.35;
+        ctx.lineTo(x, y);
+      }
+      ctx.lineTo(w + 10, h + 10); ctx.closePath();
+      ctx.globalAlpha = 1; ctx.fillStyle = col.paper; ctx.fill();
+      ctx.globalAlpha = 0.16 + p * 0.4; ctx.strokeStyle = i % 5 === 4 ? col.gold : col.ink; ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+    if (!reduce) requestAnimationFrame(frame);
+  }
+  const resizeSky = () => { size(); if (reduce) frame(0); };
+  readColors(); size();
+  addEventListener("resize", resizeSky);
+  new MutationObserver(() => { readColors(); if (reduce) frame(0); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { readColors(); if (reduce) frame(0); });
+  addEventListener("load", () => { resizeSky(); active = -1; onScroll(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { resizeSky(); active = -1; onScroll(); });
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
