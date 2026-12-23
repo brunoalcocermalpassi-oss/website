@@ -773,9 +773,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   onScroll();
 
   /* ---------- Atlas: the places I have been ---------- */
-  // One entry per place: continent, cities visited, what I loved, and up to three photos.
+  // One entry per place: continent, cities visited, what I loved, what I learned (optional), and up to three photos.
   const PLACES = {
-    mexico: { where: "North America", cities: ["Cancún", "San Luis Potosí"], loved: "Home. Tacos are the best thing ever", photos: [] },
+    mexico: { where: "North America",
+      cities: ["Cancún", "Monterrey", "Guadalajara", "San Luis Potosí", "León", "Querétaro", "Torreón", "Veracruz", "Zacatecas", "Tijuana", "Mérida", "Mexico City", "San Miguel de Allende", "Mazatlán", "Puebla", "Ciudad Juárez", "Chetumal", "Campeche", "Toluca"],
+      loved: "Home. Tacos are the best thing ever",
+      learned: "When you leave things behind, you realize how magic they were. Appreciate the moment you are living in the present, because you will never know how much you will miss it in the future",
+      photos: [] },
     usa: { where: "North America", cities: ["Miami", "New York", "Montverde"], loved: "Where I live now. Florida for school, New York for work", photos: [] },
     guatemala: { where: "North America", cities: [], loved: "Beautiful", photos: [] },
     costarica: { where: "North America", cities: [], loved: "", photos: [] },
@@ -858,6 +862,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       pText.replaceChildren(); pPhotos.replaceChildren();
       if (P.cities.length) pText.append(row(P.cities.length > 1 ? "Cities" : "City", P.cities.join(" · ")));
       if (P.loved) pText.append(row("What I Loved", P.loved));
+      if (P.learned) pText.append(row("What I Learned", P.learned));
       P.photos.forEach(ph => {
         const fig = document.createElement("figure"), img = document.createElement("img"), cap = document.createElement("figcaption");
         img.src = ph.src; img.width = ph.w; img.height = ph.h; img.alt = ph.alt; img.loading = "lazy"; img.tabIndex = 0; img.setAttribute("role", "button");
