@@ -8,6 +8,7 @@
 <meta property="og:title" content="Bruno Alcocer">
 <meta property="og:description" content="From Cancún to New York, one team at a time">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://brunoalcocer.com/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&family=Marcellus&display=swap" rel="stylesheet">
@@ -45,6 +46,83 @@ a{color:inherit}
 </style>
 </head>
 <body>
+
+<style>
+/* Quotes */
+.quote{padding:clamp(54px,8vw,110px) 0;border-top:1px solid var(--line)}
+.quote figure{margin-top:0;margin-bottom:0}
+.quote blockquote{margin:0;padding-left:clamp(18px,2.6vw,34px);border-left:2px solid var(--gold);max-width:21em;font:italic 400 clamp(28px,4vw,52px)/1.16 var(--body);color:var(--ink);text-wrap:balance}
+.quote figcaption{margin-top:20px;padding-left:clamp(20px,2.8vw,36px);font:400 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft)}
+.quote figcaption b{color:var(--gold-text);font-weight:500}
+.quote blockquote,.quote figcaption{opacity:0;transform:translateY(14px);transition:opacity .9s ease,transform .9s ease}
+.quote figcaption{transition-delay:.25s}
+.quote.in blockquote,.quote.in figcaption,.no-io .quote blockquote,.no-io .quote figcaption{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.quote blockquote,.quote figcaption{opacity:1;transform:none}}
+/* Journey ending: the line keeps going */
+.onward{position:relative;padding:26px 0 4px 34px;margin-top:clamp(20px,3vw,34px)}
+.onward::before{content:"";position:absolute;left:5px;top:-30px;height:calc(100% + 26px);width:0;border-left:1px dashed var(--gold)}
+.onward::after{content:"";position:absolute;left:.5px;bottom:-1px;width:10px;height:10px;border-right:1.5px solid var(--gold);border-bottom:1.5px solid var(--gold);transform:rotate(45deg);animation:onward 1.8s ease-in-out infinite}
+.onward strong{display:block;font:400 clamp(24px,2.6vw,32px)/1.12 var(--display);color:var(--ink)}
+.onward span{font:400 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--gold-text)}
+@keyframes onward{0%,100%{transform:translateY(0) rotate(45deg)}50%{transform:translateY(7px) rotate(45deg)}}
+/* Opening screen */
+#loader{display:none}
+.loading body{overflow:hidden}
+.loading #loader{display:grid;place-items:center;position:fixed;inset:0;z-index:2000;background:var(--paper);transition:transform .8s cubic-bezier(.7,0,.2,1)}
+.loading #loader.done{transform:translateY(-100%)}
+.ld{display:grid;justify-items:center;gap:18px;text-align:center;padding:24px}
+.ld svg{width:min(42vw,170px);height:auto;overflow:visible}
+.ld svg .c{fill:none;stroke:var(--ink);stroke-width:.8;stroke-dasharray:1;stroke-dashoffset:1;animation:ld-draw 1.2s ease forwards}
+.ld svg .c2{animation-delay:.15s;stroke:var(--gold)}
+.ld svg .c3{animation-delay:.3s}
+.ld svg .needle{fill:var(--gold);transform-origin:60px 60px;animation:ld-spin 1.7s cubic-bezier(.3,.1,.2,1) forwards}
+.ld-name{font:400 clamp(26px,5vw,40px)/1 var(--display);letter-spacing:.02em;color:var(--ink)}
+.ld-coord{font:400 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);min-width:22ch}
+.ld-bar{width:min(60vw,220px);height:1px;background:var(--line);position:relative;overflow:hidden}
+.ld-bar i{position:absolute;inset:0;background:var(--gold);transform:scaleX(0);transform-origin:left}
+@keyframes ld-draw{to{stroke-dashoffset:0}}
+@keyframes ld-spin{from{transform:rotate(-140deg)}to{transform:rotate(38deg)}}
+</style>
+
+<div id="loader" aria-hidden="true">
+  <div class="ld">
+    <svg viewBox="0 0 120 120">
+      <circle class="c" cx="60" cy="60" r="54" pathLength="1"/>
+      <circle class="c c2" cx="60" cy="60" r="40" pathLength="1"/>
+      <path class="c c3" pathLength="1" d="M60 2V118M2 60H118"/>
+      <path class="c c3" pathLength="1" d="M19 19L101 101M101 19L19 101"/>
+      <path class="needle" d="M60 14L65 60L60 70L55 60Z"/>
+    </svg>
+    <div class="ld-name">Bruno Alcocer</div>
+    <div class="ld-coord" id="ld-coord">21.16° N, 86.85° W</div>
+    <div class="ld-bar"><i id="ld-fill"></i></div>
+  </div>
+</div>
+<script>
+(function(){
+  var d=document.documentElement;
+  try{ if(sessionStorage.getItem("ba-seen")) return; }catch(e){}
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  d.classList.add("loading");
+  var el=document.getElementById("loader"), co=document.getElementById("ld-coord"), fill=document.getElementById("ld-fill");
+  var A=[21.16,86.85], B=[40.71,74.01], T=1700, t0=performance.now(), closed=false;
+  function close(){
+    if(closed) return; closed=true;
+    el.classList.add("done");
+    try{ sessionStorage.setItem("ba-seen","1"); }catch(e){}
+    setTimeout(function(){ d.classList.remove("loading"); },850);
+  }
+  function step(now){
+    var k=Math.min(1,(now-t0)/T), e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+    co.textContent=(A[0]+(B[0]-A[0])*e).toFixed(2)+"° N, "+(A[1]+(B[1]-A[1])*e).toFixed(2)+"° W";
+    fill.style.transform="scaleX("+e+")";
+    if(k<1) requestAnimationFrame(step); else setTimeout(close,220);
+  }
+  requestAnimationFrame(step);
+  setTimeout(close,3200);
+  el.addEventListener("click",close);
+})();
+</script>
 
 <style>
 .hero{position:relative;overflow:hidden;padding-bottom:clamp(150px,21vw,280px)}
@@ -151,6 +229,11 @@ a{color:inherit}
   .jmap{position:static;order:-1;max-width:420px}
 }
 </style>
+<section class="quote"><figure class="wrap">
+  <blockquote>It isn’t where you came from, it’s where you’re going that counts</blockquote>
+  <figcaption><b>Ella Fitzgerald</b></figcaption>
+</figure></section>
+
 <section class="folio" id="journey">
   <div class="wrap">
     <div class="folio-head">
@@ -255,6 +338,7 @@ a{color:inherit}
           <div class="shots"><figure class="shot"><img class="wordmark" src="img/insight-logo.png" width="600" height="206" alt="Insight Partners logo" loading="lazy"></figure></div>
         </li>
       </ol>
+      <div class="onward"><span>To be continued</span><strong>The Future Awaits</strong></div>
       </div>
       <aside class="jmap" aria-label="Map of the route">
         <svg id="jsvg" viewBox="0 0 520 600" role="img" aria-label="Map from Mexico to New York showing the cities on the route"></svg>
@@ -294,6 +378,11 @@ a{color:inherit}
 .card:hover img{transform:translateY(-3px)}
 .card.on img{border-color:var(--gold)}
 </style>
+<section class="quote"><figure class="wrap">
+  <blockquote>No good story comes from things going right</blockquote>
+  <figcaption><b>Glen Powell</b> · Quoting his grandfather, University of Texas, 2023</figcaption>
+</figure></section>
+
 <section class="folio" id="atlas">
   <div class="wrap">
     <div class="atlas-top">
@@ -478,6 +567,7 @@ form{display:grid;gap:18px}
 .btn{font:500 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;text-decoration:none;padding:15px 20px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer;border-radius:2px;transition:background .2s,color .2s}
 .btn:hover{background:var(--gold);border-color:var(--gold);color:var(--paper)}
 .btn.ghost{background:transparent;color:var(--ink)}
+.btn:disabled{opacity:.55;cursor:default}
 .btn.ghost:hover{background:transparent;color:var(--gold-text);border-color:var(--gold)}
 #c-status{color:var(--ink-soft);font-size:16px;min-height:1.5em}
 footer{border-top:1px solid var(--line);padding:26px 0 40px}
@@ -490,7 +580,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <p class="mono"><b>Contact</b></p>
       <h2>Always Down to Talk</h2>
       <p>Investing, soccer, a film I should watch, or a place I should eat. Or just say hi. I love meeting new people and I am always down to make a new friend</p>
-      <p>Write your message here and it opens in your email app, ready to send</p>
+      <p>Leave your name and email so I can write back</p>
       <p class="addr" id="c-addr">brunoalcocermalpassi@gmail.com</p>
       <div class="links">
         <a href="https://www.linkedin.com/in/brunoalcocerm">LinkedIn</a>
@@ -499,11 +589,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       </div>
     </div>
     <form id="c-form" novalidate>
-      <div class="field"><label for="c-name">Your name</label><input id="c-name" name="name" autocomplete="name"></div>
+      <div class="field"><label for="c-name">Your name</label><input id="c-name" name="name" autocomplete="name" required></div>
+      <div class="field"><label for="c-email">Your email</label><input id="c-email" name="email" type="email" autocomplete="email" inputmode="email" required></div>
       <div class="field"><label for="c-subject">Subject</label><input id="c-subject" name="subject"></div>
-      <div class="field"><label for="c-message">Message</label><textarea id="c-message" name="message"></textarea></div>
+      <div class="field"><label for="c-message">Message</label><textarea id="c-message" name="message" required></textarea></div>
       <div class="actions">
-        <a class="btn" id="c-send" href="mailto:brunoalcocermalpassi@gmail.com">Open in email app</a>
+        <button class="btn" type="submit" id="c-send">Send message</button>
         <button class="btn ghost" type="button" id="c-copy">Copy message</button>
       </div>
       <p id="c-status" aria-live="polite"></p>
@@ -793,23 +884,54 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     fit();
   })();
 
-  /* ---------- Contact: compose the email ---------- */
+  /* ---------- Contact: send the message ---------- */
+  // FORM_ENDPOINT: the address of the form service that delivers messages to Bruno's inbox.
+  // While it is empty, the form opens the visitor's email app instead.
+  const FORM_ENDPOINT = "";
   const TO = "brunoalcocermalpassi@gmail.com";
-  const f = { name: document.getElementById("c-name"), subject: document.getElementById("c-subject"), message: document.getElementById("c-message") };
+  const form = document.getElementById("c-form");
+  const f = { name: document.getElementById("c-name"), email: document.getElementById("c-email"), subject: document.getElementById("c-subject"), message: document.getElementById("c-message") };
   const send = document.getElementById("c-send"), status = document.getElementById("c-status");
-  const body = () => f.message.value.trim() + (f.name.value.trim() ? "\n\n" + f.name.value.trim() : "");
-  function sync() {
-    send.href = "mailto:" + TO + "?subject=" + encodeURIComponent(f.subject.value.trim()) + "&body=" + encodeURIComponent(body());
+  const val = k => f[k].value.trim();
+  const body = () => val("message") + "\n\n" + val("name") + (val("email") ? "\n" + val("email") : "");
+  const mailto = () => "mailto:" + TO + "?subject=" + encodeURIComponent(val("subject") || "Hello from your website") + "&body=" + encodeURIComponent(body());
+  function check() {
+    if (!val("name")) { status.textContent = "Add your name so I know who is writing"; f.name.focus(); return false; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val("email"))) { status.textContent = "Add a valid email so I can write back"; f.email.focus(); return false; }
+    if (!val("message")) { status.textContent = "Write a message first"; f.message.focus(); return false; }
+    return true;
   }
-  Object.values(f).forEach(i => i.addEventListener("input", sync));
-  document.getElementById("c-form").addEventListener("submit", e => e.preventDefault());
-  send.addEventListener("click", () => { sync(); status.textContent = "If your email app did not open, copy the message and send it to " + TO + "."; });
-  document.getElementById("c-copy").addEventListener("click", async () => {
-    const text = "To: " + TO + "\nSubject: " + f.subject.value.trim() + "\n\n" + body();
-    try { await navigator.clipboard.writeText(text); status.textContent = "Copied. Paste it into an email to " + TO + "."; }
-    catch (err) { status.textContent = "Copying is blocked here. Select the text and copy it by hand."; }
+  function openMail() {
+    location.href = mailto();
+    status.textContent = "Your email app should open with the message ready. If it did not, copy the message and send it to " + TO;
+  }
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    if (!check()) return;
+    if (!FORM_ENDPOINT) { openMail(); return; }
+    send.disabled = true; status.textContent = "Sending";
+    try {
+      const r = await fetch(FORM_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify({ name: val("name"), email: val("email"), subject: val("subject"), message: val("message") }) });
+      if (!r.ok) throw new Error("not sent");
+      form.reset();
+      status.textContent = "Sent. Thank you, I will write back soon";
+    } catch (err) { openMail(); }
+    send.disabled = false;
   });
-  sync();
+  document.getElementById("c-copy").addEventListener("click", async () => {
+    const text = "To: " + TO + "\nSubject: " + val("subject") + "\n\n" + body();
+    try { await navigator.clipboard.writeText(text); status.textContent = "Copied. Paste it into an email to " + TO; }
+    catch (err) { status.textContent = "Copying is blocked here. Select the text and copy it by hand"; }
+  });
+
+  /* ---------- Quotes: fade in when they scroll into view ---------- */
+  (() => {
+    const qs = document.querySelectorAll(".quote");
+    if (!("IntersectionObserver" in window)) { document.documentElement.classList.add("no-io"); return; }
+    const qio = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add("in"); qio.unobserve(en.target); } }), { threshold: .35 });
+    qs.forEach(q => qio.observe(q));
+  })();
 
   /* ---------- Opening drawing: compass geometry over engraved dunes ---------- */
   const cv = document.getElementById("sky"), ctx = cv.getContext("2d"), hero = cv.parentElement;
