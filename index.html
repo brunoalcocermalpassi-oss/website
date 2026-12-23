@@ -397,7 +397,7 @@ a{color:inherit}
       </div>
     </div>
     <svg id="wsvg" viewBox="0 0 1000 500" role="img" aria-label="World map with the places Bruno has visited filled in"></svg>
-    <p class="note" aria-live="polite"><strong id="n-name">Mexico</strong><span class="mono" id="n-where">North America</span><span id="n-text">Home. Tacos are the best thing ever.</span></p>
+    <p class="note" aria-live="polite"><strong id="n-name">Mexico</strong><span class="mono" id="n-where">North America</span><span id="n-text">Home. Tacos are the best thing ever</span></p>
     <div class="chips" id="chips"></div>
     <div class="cards" id="cards">
       <button type="button" class="card" id="card-japan" data-place="japan"><img src="img/japan.jpg" width="948" height="640" alt="Bruno and two friends wearing yukata in Japan" loading="lazy"><span class="mono">Japan</span></button>
@@ -527,6 +527,9 @@ a{color:inherit}
 #ball{display:block;width:100%;height:320px;touch-action:none;cursor:pointer}
 .score{position:absolute;top:16px;left:18px;display:flex;align-items:baseline;gap:10px;pointer-events:none}
 .score strong{font:400 34px/1 var(--display);font-variant-numeric:tabular-nums;margin-right:16px}
+#g-best.new{animation:newbest 1s ease}
+@keyframes newbest{0%{color:var(--gold);transform:scale(1.35)}100%{color:inherit;transform:none}}
+#g-best{display:inline-block;transform-origin:left bottom}
 .lightbox{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:clamp(16px,4vw,48px);background:#0B0D13FA}
 .lightbox[hidden]{display:none}
 .lightbox figure{margin:0;display:grid;gap:14px;justify-items:center;max-width:100%}
@@ -539,7 +542,7 @@ a{color:inherit}
     <div class="folio-head">
       <p class="mono"><b>Extra time</b></p>
       <h2>How Many Touches Can You Get</h2>
-      <p>Click or tap the ball to keep it in the air</p>
+      <p>Click or tap the ball to keep it in the air. Your best score updates when the ball lands</p>
     </div>
     <div class="pitch">
       <canvas id="ball" role="img" aria-label="A soccer ball you keep in the air by clicking it"></canvas>
@@ -863,7 +866,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       if (b.y < R) { b.y = R; b.vy = Math.abs(b.vy) * 0.6; }
       if (b.y > floor() - R) {
         b.y = floor() - R;
-        if (touches) { touches = 0; nowEl.textContent = 0; }   // the ball touched the ground, so the count starts over
+        if (touches) {   // the ball touched the ground: the round is over, so the best score updates now and the count starts over
+          if (touches > best) {
+            best = touches; bestEl.textContent = best;
+            try { localStorage.setItem("ba-juggle-best", best); } catch (err) {}
+            bestEl.classList.remove("new"); void bestEl.offsetWidth; bestEl.classList.add("new");
+          }
+          touches = 0; nowEl.textContent = 0;
+        }
         if (Math.abs(b.vy) < 130) { b.live = false; b.vx = b.vy = b.va = 0; draw(); return; }
         b.vy = -b.vy * 0.45; b.vx *= 0.7; b.va *= 0.6;
       }
@@ -874,7 +884,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       if (Math.hypot(x - b.x, y - b.y) > R * 1.9) return;
       e.preventDefault();
       touches++; nowEl.textContent = touches;
-      if (touches > best) { best = touches; bestEl.textContent = best; try { localStorage.setItem("ba-juggle-best", best); } catch (err) {} }
       b.vy = -640; b.vx = (b.x - x) * 9 + b.vx * 0.3; b.va = b.vx / R;
       if (!b.live) { b.live = true; last = performance.now(); requestAnimationFrame(step); }
     });
