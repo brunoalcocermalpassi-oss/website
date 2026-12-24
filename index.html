@@ -198,12 +198,13 @@ a{color:inherit}
 .stop .mono b{color:var(--gold-text);font-weight:500}
 .stop h3{font-size:clamp(24px,2.6vw,32px);line-height:1.12}
 .stop p{color:var(--ink-soft)}
-.shots{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px}
+.shots{display:flex;flex-wrap:wrap;align-items:flex-start;gap:18px 22px;margin-top:12px}
 .more{display:flex;flex-wrap:wrap;gap:6px 18px}
 .more a,a.inline{color:var(--gold-text);text-decoration:none;border-bottom:1px solid var(--gold)}
 .more a{font:500 12px/1.9 var(--mono);letter-spacing:.08em;text-transform:uppercase}
 .more a:hover,a.inline:hover{color:var(--ink)}
-.shot{margin:0;display:grid;gap:6px;justify-items:start}
+.shot{margin:0;display:grid;gap:8px;justify-items:start;max-width:100%}
+.shot figcaption{width:0;min-width:100%;font-size:11px;line-height:1.45;letter-spacing:.06em;overflow-wrap:break-word}
 .shot img.zoom{cursor:zoom-in;transition:transform .25s,border-color .25s}
 .shot img.zoom:hover{transform:translateY(-3px) rotate(-.6deg);border-color:var(--gold)}
 .shot img.logo{height:110px;padding:0;border:0;background:none}
@@ -267,7 +268,7 @@ a{color:inherit}
         <li class="stop" data-loc="0">
           <p class="mono"><b>Age 13</b> · Atlante</p>
           <h3>My First Professional Academy</h3>
-          <p>Atlante was a second division club and the first place that felt like the real thing. It is still my team in Mexico</p>
+          <p>Atlante was a second division club and the first place where I felt soccer was something special. It is still my favorite team, and the one I support in Mexico</p>
           <div class="shots"><figure class="shot"><img src="img/atlante.jpg" width="560" height="560" alt="Bruno at 13 striking a ball in an Atlante shirt" loading="lazy"><figcaption class="mono">Atlante</figcaption></figure></div>
         </li>
         <li class="stop" data-loc="5">
@@ -533,7 +534,6 @@ a{color:inherit}
           <li><span><a href="https://en.wikipedia.org/w/index.php?search=Atlante%20F.C.&amp;go=Go" target="_blank" rel="noopener noreferrer">Atlante</a></span><span class="mono">Soccer, Mexico</span></li>
           <li><span><a href="https://www.nba.com/knicks" target="_blank" rel="noopener noreferrer">New York Knicks</a></span><span class="mono">Basketball</span></li>
           <li><span><a href="https://www.steelers.com/" target="_blank" rel="noopener noreferrer">Pittsburgh Steelers</a></span><span class="mono">Football</span></li>
-          <li><span>Golf</span><span class="mono">Learning, badly</span></li>
         </ul>
         <h3 style="margin-top:34px">The Table</h3>
         <p class="sub">The dishes I love most</p>
