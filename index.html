@@ -6,7 +6,7 @@
 <title>Bruno Alcocer</title>
 <meta name="description" content="Bruno Alcocer. Division 1 soccer player at FIU, founder of Panther Venture Fund, and incoming Summer Analyst at Insight Partners">
 <meta property="og:title" content="Bruno Alcocer">
-<meta property="og:description" content="From Cancún to New York, one team at a time">
+<meta property="og:description" content="All the paths that led to today">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://brunoalcocer.com/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -209,7 +209,7 @@ a{color:inherit}
 .shot img.logo.tall{height:150px;border:1px solid var(--line)}
 .shot img.wordmark{height:auto;width:210px;padding:18px 22px;background:#F6F2E8;border:1px solid var(--line)}
 .shot img{display:block;height:150px;width:auto;max-width:100%;object-fit:cover;padding:5px;background:var(--paper-2);border:1px solid var(--line)}
-.jmap{position:sticky;top:24px;display:grid;gap:14px}
+.jmap{position:sticky;top:var(--jtop,24px);display:grid;gap:14px}
 .jmap svg{width:100%;height:auto;display:block;background:var(--paper-2);border:1px solid var(--line)}
 .j-land{fill:var(--paper);stroke:var(--ink-soft);stroke-width:.6;vector-effect:non-scaling-stroke}
 .j-arc{fill:none;stroke:var(--gold);stroke-width:2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.1s ease}
@@ -239,7 +239,7 @@ a{color:inherit}
   <div class="wrap">
     <div class="folio-head">
       <p class="mono"><b>The journey</b></p>
-      <h2>From Cancún to New York, One Team at a Time</h2>
+      <h2>All the Paths That Led to Today</h2>
       <p>Scroll to follow the route. Every stop below is a place I lived and a team I played for</p>
     </div>
     <div class="journey-grid">
@@ -363,6 +363,14 @@ a{color:inherit}
 .w-land{fill:var(--paper);stroke:var(--ink-soft);stroke-width:.4;vector-effect:non-scaling-stroke}
 .w-been{fill:url(#hatch);stroke:var(--gold);stroke-width:.9;vector-effect:non-scaling-stroke;cursor:pointer;transition:fill .2s}
 .w-been.on{fill:var(--gold)}
+.w-next{fill:var(--paper);stroke:var(--lapis);stroke-width:1;stroke-dasharray:3 2.5;vector-effect:non-scaling-stroke;transition:fill .2s}
+.w-next.on{fill:var(--lapis)}
+.w-next-pin{fill:none;stroke:var(--lapis);stroke-width:1.1;stroke-dasharray:2 1.6;pointer-events:none}
+.next{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.next > .mono{color:var(--ink-soft)}
+.next-list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.next-list li{font:400 12px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--lapis);border:1px dashed var(--lapis);padding:9px 12px;border-radius:2px;cursor:default;transition:background .2s,color .2s}
+.next-list li:hover{background:var(--lapis);color:var(--paper)}
 .w-pin{fill:var(--paper);stroke:var(--ink);stroke-width:1.1;pointer-events:none;transition:r .2s}
 .w-pin.on{fill:var(--lapis);stroke:var(--paper);r:6}
 .w-flight{fill:none;stroke:var(--lapis);stroke-width:1.3;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;pointer-events:none}
@@ -401,7 +409,7 @@ a{color:inherit}
       <div class="folio-head" style="margin-bottom:0">
         <p class="mono"><b>The atlas</b></p>
         <h2>Everywhere I Have Been So Far</h2>
-        <p>Pick a place to see what I remember it for</p>
+        <p>Pick a place to see what I learned there</p>
       </div>
       <div class="tally">
         <div><strong data-count="21">21</strong><span class="mono">Places</span></div>
@@ -417,6 +425,10 @@ a{color:inherit}
         <div class="place-photos" id="p-photos"></div>
       </div>
     </article>
+    <div class="next">
+      <span class="mono">Where I Want to Go Next</span>
+      <ul class="next-list" id="next-list"></ul>
+    </div>
   </div>
 </section>
 
@@ -438,7 +450,7 @@ a{color:inherit}
   <div class="wrap">
     <div class="folio-head">
       <p class="mono"><b>Favorites</b></p>
-      <h2>What I Watch, Read, Listen To and Eat</h2>
+      <h2>My Niche Opinions</h2>
     </div>
     <div class="fav">
       <div>
@@ -535,7 +547,7 @@ a{color:inherit}
   <div class="wrap">
     <div class="folio-head">
       <p class="mono"><b>The gallery</b></p>
-      <h2>Paintings I Keep Coming Back To</h2>
+      <h2>Art Pieces I Have Been Enjoying Recently</h2>
     </div>
     <ol class="plates">
       <li class="plate"><h3><a href="https://en.wikipedia.org/wiki/The_Garden_of_Earthly_Delights" target="_blank" rel="noopener noreferrer">The Garden of Earthly Delights, Hell</a></h3><p class="by">Hieronymus Bosch</p><p class="mono">1490 to 1510</p></li>
@@ -773,76 +785,81 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   onScroll();
 
   /* ---------- Atlas: the places I have been ---------- */
-  // One entry per place: continent, cities visited, what I loved, what I learned (optional), a short note (optional), and up to three photos.
+  // One entry per place: continent, what I learned there, and up to three photos.
   const PLACES = {
     mexico: { where: "North America",
-      cities: ["Cancún", "Monterrey", "Guadalajara", "San Luis Potosí", "León", "Querétaro", "Torreón", "Veracruz", "Zacatecas", "Tijuana", "Mérida", "Mexico City", "San Miguel de Allende", "Mazatlán", "Puebla", "Ciudad Juárez", "Chetumal", "Campeche", "Toluca"],
-      loved: "Home. Tacos are the best thing ever",
       learned: "When you leave things behind, you realize how magic they were. Appreciate the moment you are living in the present, because you will never know how much you will miss it in the future",
       photos: [
-        { src: "img/mexico-cancun.jpg", w: 600, h: 800, cap: "Cancún", alt: "Clear turquoise sea seen from the back of a boat, with the Cancún skyline on the horizon" },
-        { src: "img/mexico-city.jpg", w: 600, h: 800, cap: "Mexico City", alt: "A rooftop terrace with wicker chairs at dusk, with lit office towers behind it in Mexico City" },
-        { src: "img/mexico-san-miguel.jpg", w: 600, h: 800, cap: "San Miguel de Allende", alt: "The pink stone towers of the parish church in San Miguel de Allende under a blue sky" }] },
+      { src: "img/mexico-cancun.jpg", w: 600, h: 800, cap: "Cancún", alt: "Clear turquoise sea seen from the back of a boat, with the Cancún skyline on the horizon" },
+      { src: "img/mexico-city.jpg", w: 600, h: 800, cap: "Mexico City", alt: "A rooftop terrace with wicker chairs at dusk, with lit office towers behind it in Mexico City" },
+      { src: "img/mexico-san-miguel.jpg", w: 600, h: 800, cap: "San Miguel de Allende", alt: "The pink stone towers of the parish church in San Miguel de Allende under a blue sky" }] },
     usa: { where: "North America",
-      cities: ["Miami", "New York", "Montverde", "Orlando", "Tampa", "Boston", "Washington, D.C.", "Charlotte", "Dallas", "Austin", "Las Vegas", "Los Angeles", "San Diego", "San Francisco", "Maine"],
-      loved: "Where I live now. Florida for school, New York for work",
       learned: "In the USA, people do not care where you are coming from. You just have to show up and do your best. It is the land of opportunity, and you can achieve anything if you put your mind to it",
       photos: [
-        { src: "img/usa-dc.jpg", w: 600, h: 800, cap: "Washington, D.C.", alt: "Five FIU soccer players in team gear standing in front of the Washington Monument" },
-        { src: "img/usa-miami.jpg", w: 600, h: 800, cap: "Miami", alt: "A Miami street at night between tall towers, with a striped mural on one building" },
-        { src: "img/usa-new-york.jpg", w: 600, h: 800, cap: "New York", alt: "A cobblestone street in New York in the snow, with red brick buildings and a cafe sign" }] },
-    guatemala: { where: "North America", cities: ["Guatemala City", "Río Dulce"], loved: "How welcoming people were. Even on my first day, they welcomed me as if I were a local", photos: [
+      { src: "img/usa-dc.jpg", w: 600, h: 800, cap: "Washington, D.C.", alt: "Five FIU soccer players in team gear standing in front of the Washington Monument" },
+      { src: "img/usa-miami.jpg", w: 600, h: 800, cap: "Miami", alt: "A Miami street at night between tall towers, with a striped mural on one building" },
+      { src: "img/usa-new-york.jpg", w: 600, h: 800, cap: "New York", alt: "A cobblestone street in New York in the snow, with red brick buildings and a cafe sign" }] },
+    guatemala: { where: "North America",
+      learned: "How welcoming people can be. Even on my first day, they welcomed me as if I were a local",
+      photos: [
       { src: "img/guatemala-rio-dulce.jpg", w: 1205, h: 800, cap: "Río Dulce", alt: "Bruno and a friend smiling on a boat on the water in Guatemala" }] },
     costarica: { where: "North America",
-      cities: ["San José", "La Fortuna", "Manuel Antonio", "Monteverde"],
-      loved: "The pura vida, mae. It is really unique",
-      learned: "The way you welcome a stranger says a lot about the culture of a country. People in Costa Rica were some of the kindest and most welcoming I have ever met", photos: [] },
+      learned: "The way you welcome a stranger says a lot about the culture of a country. People in Costa Rica were some of the kindest and most welcoming I have ever met. Pura vida, mae",
+      photos: [] },
     argentina: { where: "South America",
-      cities: ["Buenos Aires", "Córdoba"],
-      loved: "A summer at River Plate. Choripán and alfajores",
-      learned: "With family, distance does not matter. No matter how far apart we are or how long it has been, it feels like we saw each other yesterday. We are always happy to see each other and we always care about one another", photos: [] },
+      learned: "With family, distance does not matter. No matter how far apart we are or how long it has been, it feels like we saw each other yesterday",
+      photos: [] },
     brazil: { where: "South America",
-      cities: ["Rio de Janeiro", "São Paulo", "Florianópolis", "Camboriú"],
-      loved: "The way they party and how relaxed they are about life. They flow with whatever happens and they are always happy in the moment", photos: [] },
+      learned: "To take life in a more relaxed way. They party, they flow with whatever happens, and they are always happy in the moment",
+      photos: [] },
     peru: { where: "South America",
-      cities: ["Lima"],
-      loved: "Peruvian food is amazing. The ceviche is insane", photos: [] },
+      learned: "Peruvian food is amazing. The ceviche is insane",
+      photos: [] },
     chile: { where: "South America",
-      cities: ["Santiago"],
-      loved: "A super nice and clean city",
-      learned: "I did not expect Chilean Spanish to be so hard to understand", photos: [] },
+      learned: "Santiago is a super nice and clean city. And I did not expect Chilean Spanish to be so hard to understand",
+      photos: [] },
     uruguay: { where: "South America",
-      cities: ["Punta del Este"],
-      loved: "",
-      note: "A quick one", photos: [] },
+      learned: "",
+      photos: [] },
     england: { where: "Europe",
-      cities: ["Liverpool", "Manchester", "Chesterfield"],
-      loved: "Seeing all the history and the architecture from the old times, and how a big empire evolved through time", photos: [] },
+      learned: "Seeing all the history and the old architecture shows you how a big empire evolved through time",
+      photos: [] },
     scotland: { where: "Europe",
-      cities: ["Edinburgh"],
-      loved: "Scottish people are some of my favorites. I love the accent", photos: [] },
+      learned: "Scottish people are some of my favorites. I love the accent",
+      photos: [] },
     ireland: { where: "Europe",
-      cities: ["Dublin", "Giant's Causeway (Northern Ireland)"],
-      loved: "Really close friends of mine are from Ireland. Some of the funniest people I know, and super kind too. The accent is hard to understand", photos: [] },
+      learned: "Really close friends of mine are from Ireland. They are some of the funniest and kindest people I know, even if the accent is hard to understand",
+      photos: [] },
     spain: { where: "Europe",
-      cities: ["Barcelona", "Madrid", "Alcalá", "Seville", "Santander", "Bilbao", "Mallorca", "Menorca"],
-      loved: "Spanish food. And Barcelona is my favorite team, so I am always going back. I love seeing how they live soccer",
-      learned: "I went twice for soccer tournaments. Playing against them shows you the real level in the world", photos: [] },
+      learned: "I love how they live soccer. I went twice for tournaments, and playing against them shows you the real level in the world",
+      photos: [] },
     italy: { where: "Europe",
-      cities: ["Naples", "Positano", "Amalfi", "Capri", "Genoa"],
-      loved: "Pizza and gnocchi. And how relaxed Italians are. Tutto passa. I love their way of living, the time they take with family, and how connected they are with nature", photos: [] },
+      learned: "Tutto passa. I love how relaxed Italians are, the time they take with family, and how connected they are with nature",
+      photos: [] },
     france: { where: "Europe",
-      cities: ["Paris", "Marseille", "Aix-en-Provence"],
-      loved: "The best fashion sense I have ever seen. And like in Italy, the way they relax", photos: [] },
-    netherlands: { where: "Europe", cities: ["Amsterdam", "Rotterdam"], loved: "", photos: [
+      learned: "The best fashion sense I have ever seen. And like in Italy, they know how to relax",
+      photos: [] },
+    netherlands: { where: "Europe",
+      learned: "How important fitness is for a society. They ride bikes everywhere, and they balance being professional with having fun",
+      photos: [
       { src: "img/amsterdam.jpg", w: 520, h: 700, cap: "Amsterdam", alt: "Bruno as a boy with a family member in Amsterdam, the Rijksmuseum behind them" }] },
-    germany: { where: "Europe", cities: [], loved: "", photos: [] },
-    portugal: { where: "Europe", cities: ["Sintra"], loved: "", photos: [
+    germany: { where: "Europe",
+      learned: "The high standard they hold. They are direct, efficient and always on time, and you can see it in their society. Everything is clean",
+      photos: [] },
+    portugal: { where: "Europe",
+      learned: "One of my favorite places, and Lisbon is one of my favorite cities. People in Portugal and Brazil share the Latin culture of being happy and welcoming",
+      photos: [
       { src: "img/portugal.jpg", w: 525, h: 700, cap: "Sintra", alt: "Bruno with two family members in front of a palace in Portugal" }] },
-    greece: { where: "Europe", cities: [], loved: "", photos: [] },
-    morocco: { where: "Africa", cities: [], loved: "", photos: [
+    greece: { where: "Europe",
+      learned: "Living with a local changes your whole view of a country. I spent a week in the hometown of one of my closest friends from college. I expected a tourist trip, and instead I lived like a local and was welcomed as one of them",
+      photos: [] },
+    morocco: { where: "Africa",
+      learned: "How respectful and disciplined their community is, especially in their religion, and how unique their culture is",
+      photos: [
       { src: "img/morocco.jpg", w: 525, h: 700, cap: "Morocco", alt: "Bruno in the desert in Morocco with a camel behind him" }] },
-    japan: { where: "Asia", cities: [], loved: "Sushi, my favorite food", photos: [
+    japan: { where: "Asia",
+      learned: "The best trip I have ever had, two weeks with three of my closest friends. I think it is one of the best cultures in the world. The respect people show each other is the most I have ever seen, and they expect the same from you. I want to go back",
+      photos: [
       { src: "img/japan.jpg", w: 948, h: 640, cap: "Japan", alt: "Bruno and two friends wearing yukata in Japan" }] },
   };
   if (A) {
@@ -855,6 +872,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     el("path", { class: "w-grat", d: Wd.graticule }, svg);
     el("path", { class: "w-land", d: Wd.land }, svg);
     const shapes = Wd.visited.map(v => ({ ids: v.ids, node: el("path", { class: "w-been", d: v.d }, svg) }));
+    // Places still on the list: dashed outline on the map and a tag under the panel
+    const nextList = document.getElementById("next-list");
+    (Wd.next || []).forEach(n => {
+      const shape = el("path", { class: "w-next", d: n.d }, svg);
+      el("circle", { class: "w-next-pin", cx: n.x, cy: n.y, r: 5 }, svg);
+      const li = document.createElement("li"); li.textContent = n.name; nextList.appendChild(li);
+      li.addEventListener("mouseenter", () => shape.classList.add("on"));
+      li.addEventListener("mouseleave", () => shape.classList.remove("on"));
+    });
     const flight = el("g", {}, svg);   // sits under the pins
     const pins = {}, chips = {};
     Wd.pins.forEach(p => { pins[p.id] = el("circle", { class: "w-pin", cx: p.x, cy: p.y, r: 3.2 }, svg); });
@@ -900,10 +926,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       selected = id;
       pName.textContent = p.name; pWhere.textContent = P.where;
       pText.replaceChildren(); pPhotos.replaceChildren();
-      if (P.cities.length) pText.append(row("Where I Went", P.cities.join("\u00a0· ")));
-      if (P.loved) pText.append(row("What I Loved", P.loved));
       if (P.learned) pText.append(row("What I Learned", P.learned));
-      if (P.note) pText.append(row("The Visit", P.note));
       P.photos.forEach(ph => {
         const fig = document.createElement("figure"), img = document.createElement("img"), cap = document.createElement("figcaption");
         img.src = ph.src; img.width = ph.w; img.height = ph.h; img.alt = ph.alt; img.loading = "lazy"; img.tabIndex = 0; img.setAttribute("role", "button");
@@ -1154,6 +1177,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     }
     toggle.addEventListener("click", () => { on = !on; try { localStorage.setItem("ba-mascot", on ? "on" : "off"); } catch (err) {} apply(); });
     apply();
+  })();
+
+  /* ---------- Journey map: keep it in the middle of the screen while the stops scroll past ---------- */
+  (() => {
+    const jm = document.querySelector(".jmap"); if (!jm) return;
+    const center = () => jm.style.setProperty("--jtop", Math.max(24, Math.round((innerHeight - jm.offsetHeight) / 2)) + "px");
+    center(); addEventListener("resize", center); addEventListener("load", center);
   })();
 
   /* ---------- Quotes: fade in when they scroll into view ---------- */
