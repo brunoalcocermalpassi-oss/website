@@ -58,14 +58,14 @@ a{color:inherit}
 .quote figcaption{transition-delay:.25s}
 .quote.in blockquote,.quote.in figcaption,.no-io .quote blockquote,.no-io .quote figcaption{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.quote blockquote,.quote figcaption{opacity:1;transform:none}}
-@media (max-width:600px){.quote figcaption{padding-right:88px;line-height:1.5}}
+@media (max-width:760px){.quote{padding-bottom:86px}.quote figcaption{line-height:1.5}}
 /* Journey ending: the line keeps going */
-.onward{position:relative;padding:26px 0 4px 34px;margin-top:clamp(20px,3vw,34px)}
-.onward::before{content:"";position:absolute;left:5px;top:-30px;height:calc(100% + 26px);width:0;border-left:1px dashed var(--gold)}
-.onward::after{content:"";position:absolute;left:.5px;bottom:-1px;width:10px;height:10px;border-right:1.5px solid var(--gold);border-bottom:1.5px solid var(--gold);transform:rotate(45deg);animation:onward 1.8s ease-in-out infinite}
+.onward{--og:clamp(20px,3vw,34px);position:relative;padding:26px 0 8px 34px;margin-top:var(--og)}
+.onward::before{content:"";position:absolute;left:5px;top:calc(-1*var(--og) - 8px);bottom:3px;width:1px;background:repeating-linear-gradient(to bottom,var(--gold) 0 5px,transparent 5px 10px);background-size:1px 10px;animation:onward 1s linear infinite}
+.onward::after{content:"";position:absolute;left:-.5px;bottom:0;width:12px;height:7px;background:var(--gold);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 7'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23000' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px 7px no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 7'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23000' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px 7px no-repeat}
 .onward strong{display:block;font:400 clamp(24px,2.6vw,32px)/1.12 var(--display);color:var(--ink)}
 .onward span{font:400 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--gold-text)}
-@keyframes onward{0%,100%{transform:translateY(0) rotate(45deg)}50%{transform:translateY(7px) rotate(45deg)}}
+@keyframes onward{to{background-position:0 10px}}
 /* Opening screen */
 #loader{display:none}
 .loading body{overflow:hidden}
@@ -594,30 +594,62 @@ a{color:inherit}
 #g-best.new{animation:newbest 1s ease}
 @keyframes newbest{0%{color:var(--gold);transform:scale(1.35)}100%{color:inherit;transform:none}}
 #g-best{display:inline-block;transform-origin:left bottom}
-/* Brunito: one small pixel footballer standing on the line at the top of each section. They are part of the page, so they never move when you scroll. */
+/* Brunito: six small pixel footballers, one on the line at the top of each section, each busy with something. They are part of the page, so scrolling never moves them. */
 .folio{position:relative}
-.brunito{position:absolute;top:-65px;right:calc(max(0px,(100% - 1180px)/2) + clamp(18px,4vw,48px));width:48px;height:64px;z-index:2}
-.brunito.sit{top:-49px}
+.brunito{--run:86px;--gap:92px;position:absolute;top:-65px;right:calc(max(0px,(100% - 1180px)/2) + clamp(18px,4vw,48px));width:48px;height:64px;z-index:2}
 .no-brunito .brunito{display:none}
-.b-body{position:relative;width:48px;height:64px}
-.brunito.flip .b-body{transform:scaleX(-1)}
-.b-sprite{display:block;width:48px;height:64px;image-rendering:pixelated;cursor:pointer;filter:drop-shadow(0 0 1px rgba(234,227,209,.75));transition:transform .35s cubic-bezier(.5,0,.8,.4)}
+.b-body{position:relative;width:100%;height:100%}
+.b-sprite,.b-mate{display:block;width:48px;height:64px;image-rendering:pixelated;filter:drop-shadow(0 0 1px rgba(234,227,209,.75))}
+.b-sprite{cursor:pointer;transition:transform .35s cubic-bezier(.5,0,.8,.4)}
 .b-ball{position:absolute;left:-19px;bottom:-2px;width:21px;height:21px;image-rendering:pixelated;transition:transform .35s cubic-bezier(.5,0,.8,.4)}
-.brunito.sit .b-ball{bottom:14px}
+/* dribbling: runs a short way along the line and back, ball at his feet */
+.brunito.dribble{margin-right:22px}
+.brunito.dribble .b-body{animation:b-dribble 5.2s linear infinite}
+.brunito.dribble .b-ball{animation:b-touch .34s ease-in-out infinite alternate}
+@keyframes b-dribble{0%{transform:translateX(0) scaleX(1)}46%{transform:translateX(calc(-1*var(--run))) scaleX(1)}50%{transform:translateX(calc(-1*var(--run))) scaleX(-1)}96%{transform:translateX(0) scaleX(-1)}100%{transform:translateX(0) scaleX(1)}}
+@keyframes b-touch{to{transform:translateX(-6px) rotate(-100deg)}}
+/* stretching: arms up, then a lean to each side */
+.brunito.stretch .b-sprite{transform-origin:50% 100%}
+.brunito.lean-l .b-sprite{transform:rotate(-11deg)}
+.brunito.lean-r .b-sprite{transform:rotate(11deg)}
+/* passing: the ball rolls to a teammate and back */
+.brunito.pass .b-mate{position:absolute;top:0;left:calc(-1*var(--gap) - 48px);pointer-events:none}
+.brunito.pass .b-ball{animation:b-pass 2s linear infinite}
+@keyframes b-pass{0%,8%{transform:translateX(0) rotate(0)}46%,54%{transform:translateX(calc(17px - var(--gap))) rotate(-540deg)}92%,100%{transform:translateX(0) rotate(0)}}
+/* push-ups: drawn from the side on a wider canvas */
+.brunito.pushup{width:88px;height:52px;top:-53px}
+.brunito.pushup .b-sprite{width:88px;height:52px}
+.brunito.pushup .b-ball{left:-26px}
+/* juggling */
 .brunito.juggle .b-ball{left:-6px;animation:b-juggle .85s ease-in-out infinite}
-.brunito.hop .b-sprite{animation:b-hop .55s ease-out}
-.brunito.hop .b-ball{animation:b-hopball .55s ease-out}
-.brunito.ko .b-sprite{transform:rotate(90deg) translate(20px,-4px);cursor:default;animation:none}
-.brunito.ko .b-ball{transform:translateX(-24px) rotate(-220deg);animation:none}
-.brunito.sit.ko{top:-65px}
-.brunito.sit.ko .b-ball{bottom:-2px}
 @keyframes b-juggle{0%,100%{transform:translateY(0)}50%{transform:translateY(-40px)}}
+/* one click: a little hop */
+.brunito.hop .b-sprite{animation:b-hop .55s ease-out}
+.brunito.hop:not(.pass):not(.dribble) .b-ball{animation:b-hopball .55s ease-out}
 @keyframes b-hop{50%{transform:translateY(-30px)}}
 @keyframes b-hopball{50%{transform:translateY(-52px)}}
-.b-bubble{position:absolute;left:50%;bottom:72px;transform:translateX(-50%) translateY(6px);white-space:nowrap;font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;background:var(--paper);color:var(--ink);border:1px solid var(--ink);padding:7px 9px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
-.b-bubble.on{opacity:1;transform:translateX(-50%)}
-.brunito.ko .b-bubble{bottom:44px}
-@media (max-width:520px){.b-bubble{left:auto;right:0;transform:translateY(6px)}.b-bubble.on{transform:none}}
+/* three quick clicks: a punch, a shake, then he is out cold with stars over his head */
+.b-hit{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;image-rendering:pixelated;pointer-events:none;opacity:0;z-index:3}
+.brunito.hit .b-hit{animation:b-hit .38s ease-out}
+.brunito.hit .b-sprite{animation:b-jolt .38s linear;filter:brightness(1.7)}
+@keyframes b-hit{0%{opacity:1;transform:scale(.3) rotate(-25deg)}45%{opacity:1;transform:scale(1.35) rotate(8deg)}100%{opacity:0;transform:scale(1.6) rotate(8deg)}}
+@keyframes b-jolt{15%{transform:translate(7px,-3px) rotate(8deg)}30%{transform:translate(-6px,1px) rotate(-6deg)}45%{transform:translate(5px,-2px) rotate(5deg)}60%{transform:translate(-4px,0)}80%{transform:translate(2px,0)}}
+body.quake{animation:b-quake .38s linear}
+@keyframes b-quake{15%{transform:translate(-5px,3px)}30%{transform:translate(-1px,-3px)}45%{transform:translate(-5px,2px)}60%{transform:translate(-2px,-2px)}80%{transform:translate(-3px,1px)}}
+.brunito.ko .b-sprite{transform:rotate(90deg) translate(20px,-4px);cursor:default;animation:none}
+.brunito.stretch.ko .b-sprite{transform:rotate(90deg) translate(-12px,28px)}
+.brunito.pushup.ko .b-sprite{transform:none}
+.brunito.ko:not(.pass):not(.dribble) .b-ball{transform:translateX(-24px) rotate(-220deg);animation:none}
+.brunito.pass.ko .b-ball,.brunito.dribble.ko .b-ball,.brunito.dribble.ko .b-body{animation-play-state:paused}
+.b-stars{position:absolute;left:48px;top:10px;width:0;height:0;opacity:0;pointer-events:none}
+.brunito.pushup .b-stars{left:12px;top:6px}
+.brunito.ko .b-stars{opacity:1}
+.b-stars i{position:absolute;left:-3px;top:0;width:6px;height:6px;background:var(--gold);box-shadow:0 0 0 1px var(--paper)}
+.brunito.ko .b-stars i{animation:b-star 1.1s linear infinite}
+.b-stars i:nth-child(2){animation-delay:-.37s!important}
+.b-stars i:nth-child(3){animation-delay:-.73s!important}
+@keyframes b-star{0%,100%{transform:translate(-16px,0) scale(1)}25%{transform:translate(0,5px) scale(1.2)}50%{transform:translate(16px,0) scale(1)}75%{transform:translate(0,-5px) scale(.6)}}
+@media (max-width:600px){.brunito{--run:40px;--gap:58px}}
 .m-toggle{background:none;border:0;padding:0;color:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
 .m-toggle:hover{color:var(--gold-text)}
 .lightbox{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:clamp(16px,4vw,48px);background:#0B0D13FA}
@@ -1151,10 +1183,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     catch (err) { status.textContent = "Copying is blocked here. Select the text and copy it by hand"; }
   });
 
-  /* ---------- Brunito: a small pixel footballer standing on the line at the top of each section ---------- */
+  /* ---------- Brunito: six small pixel footballers, one on the line at the top of each section ---------- */
   (() => {
     const toggle = document.getElementById("m-toggle"), html = document.documentElement;
     const PAL = { h: "#2A1B12", s: "#E3AE82", e: "#171A22", j: "#26457A", g: "#C8962E", w: "#F4EFE2", k: "#2B2F3A" };
+    const MATE = { ...PAL, h: "#111318", j: "#C8962E", g: "#F4EFE2", w: "#171A22" };   // the teammate wears the away kit
     const STAND = [
       "...hhhhhh...", "..hhhhhhhh..", "..hhsssshh..", "..hsessesh..", "...ssssss...", "....ssss....",
       "..jjjjjjjj..", ".sjjjjgjjjs.", ".sjjjjjjjjs.", "..jjjjjjjj..", "..wwwwwwww..", "..www..www..",
@@ -1164,62 +1197,89 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       stand: STAND,
       blink: withRows(STAND, { 3: "..hssssssh.." }),
       kick: withRows(STAND, { 7: ".sjjjjgjjj..", 8: "..jjjjjjjjs.", 14: ".kkkk..kkk..", 15: ".......kkkk." }),
+      step: withRows(STAND, { 7: "..jjjjgjjjs.", 8: ".sjjjjjjjj..", 14: "..kkk..kkkk.", 15: ".kkkk......." }),
       wave: withRows(STAND, { 4: "...ssssss.s.", 5: "....ssss..s.", 6: "..jjjjjjjjs.", 7: ".sjjjjgjjj..", 8: ".sjjjjjjjj.." }),
+      tee: withRows(STAND, { 6: "ssjjjjjjjjss", 7: "..jjjjgjjj..", 8: "..jjjjjjjj.." }),
+      reach: withRows(STAND, { 0: "s..hhhhhh..s", 1: "s.hhhhhhhh.s", 2: "s.hhsssshh.s", 3: ".shsesseshs.", 4: ".s.ssssss.s.", 5: "..s.ssss.s..", 7: "..jjjjgjjj..", 8: "..jjjjjjjj.." }),
+      // push-ups, seen from the side: arms straight, then chest to the floor
+      up: [".hhhhh", "hhhhhh", "sshhhh", "seshhhjjj", "sssshhjjjjjj", ".sss..jjjjjjwww", "......jjjjjjwww", ".......ssjjjwwwss", ".......ss...wwwssss",
+           ".......ss......sssskkk", ".......ss........sskkk", ".......ss..........kkk", "......sss...........kk"],
+      down: ["", "", "", "", ".hhhhh", "hhhhhh...ss", "sshhhh..sss", "seshhhjjssjjwww", "sssshhjjssjjwwwssss",
+             ".sss..jjssjjwwwsssskkk", "......jjssjjwwwsssskkk", "........ss.........kkk", ".......sss..........kk"],
     };
     const BALL = ["..kkk..", ".kwwwk.", "kwwkwwk", "kwkkkwk", "kwwkwwk", ".kwwwk.", "..kkk.."];
-    function paint(ctx, rows) {
-      ctx.clearRect(0, 0, 12, 16);
-      rows.forEach((r, y) => { for (let x = 0; x < r.length; x++) { const c = r[x]; if (c !== ".") { ctx.fillStyle = PAL[c]; ctx.fillRect(x, y, 1, 1); } } });
+    const BURST = ["....g....", ".g..g..g.", "..gwwwg..", "..wwwww..", "ggwwwwwgg", "..wwwww..", "..gwwwg..", ".g..g..g.", "....g...."];
+    function paint(ctx, rows, pal) {
+      pal = pal || PAL; ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
+      rows.forEach((r, y) => { for (let x = 0; x < r.length; x++) { const c = r[x]; if (c !== ".") { ctx.fillStyle = pal[c]; ctx.fillRect(x, y, 1, 1); } } });
     }
-    const SAY = ["Vamos", "Golazo", "Olé", "Let's go", "Hola"], KO_FOR = 20;
-    // Where each Brunito lives, what he is doing there, and what he says first when clicked.
-    const SPOTS = [
-      ["#journey", "", "Long way from Cancún"], ["#atlas", "sit", "Where next"], ["#favorites", "flip", "Good taste"],
-      ["#gallery", "sit", "Fine art"], ["#play", "juggle", "Beat my score"], ["#contact", "wave", "Say hi"],
-    ];
+    const KO_FOR = 20, HIT_MS = 380;
+    // Where each Brunito lives and what he is busy with there.
+    const SPOTS = [["#journey", "dribble"], ["#atlas", "stretch"], ["#favorites", "pass"], ["#gallery", "pushup"], ["#play", "juggle"], ["#contact", "wave"]];
+    const STRETCH = [["stand", ""], ["tee", ""], ["reach", ""], ["reach", "lean-l"], ["reach", ""], ["reach", "lean-r"], ["reach", ""], ["tee", ""]];
     const all = [];
-    SPOTS.forEach(([sel, kind, line]) => {
+    SPOTS.forEach(([sel, kind]) => {
       const host = document.querySelector(sel); if (!host) return;
-      const el = document.createElement("div"); el.className = "brunito" + (kind ? " " + kind : ""); el.setAttribute("aria-hidden", "true");
-      el.innerHTML = '<div class="b-bubble"></div><div class="b-body"><canvas class="b-sprite" width="12" height="16"></canvas><canvas class="b-ball" width="7" height="7"></canvas></div>';
+      const side = kind === "pushup";
+      const el = document.createElement("div"); el.className = "brunito " + kind; el.setAttribute("aria-hidden", "true");
+      el.innerHTML = '<div class="b-body">' + (kind === "pass" ? '<canvas class="b-mate" width="12" height="16"></canvas>' : "") +
+        '<canvas class="b-sprite" width="' + (side ? 22 : 12) + '" height="' + (side ? 13 : 16) + '"></canvas><canvas class="b-ball" width="7" height="7"></canvas>' +
+        '<canvas class="b-hit" width="9" height="9"></canvas><span class="b-stars"><i></i><i></i><i></i></span></div>';
       host.appendChild(el);
-      const me = { el, kind, line, g: el.querySelector(".b-sprite").getContext("2d"), bubble: el.querySelector(".b-bubble"), ko: false, clicks: [], said: -1, hush: 0, zzz: 0, koEnd: 0, alt: false };
-      paint(el.querySelector(".b-ball").getContext("2d"), BALL); paint(me.g, STAND);
-      const say = (text, ms) => { me.bubble.textContent = text; me.bubble.classList.add("on"); clearTimeout(me.hush); if (ms) me.hush = setTimeout(() => me.bubble.classList.remove("on"), ms); };
-      me.wake = () => { me.ko = false; clearInterval(me.zzz); clearTimeout(me.koEnd); el.classList.remove("ko"); paint(me.g, STAND); };
-      el.querySelector(".b-sprite").addEventListener("click", () => {
+      const sprite = el.querySelector(".b-sprite"), ball = el.querySelector(".b-ball");
+      const rest = side ? FR.up : reduce && kind === "stretch" ? FR.reach : reduce && kind === "wave" ? FR.wave : STAND;
+      const me = { el, kind, g: sprite.getContext("2d"), ko: false, clicks: [], n: 0, koEnd: 0, hitEnd: 0, hopEnd: 0, cue: [] };
+      paint(ball.getContext("2d"), BALL); paint(el.querySelector(".b-hit").getContext("2d"), BURST, { g: PAL.g, w: PAL.w }); paint(me.g, rest);
+      if (kind === "pass") { me.mate = el.querySelector(".b-mate").getContext("2d"); paint(me.mate, STAND, MATE); }
+      me.wake = () => {
+        me.ko = false; clearTimeout(me.koEnd); clearTimeout(me.hitEnd);
+        el.classList.remove("ko", "hit"); document.body.classList.remove("quake"); paint(me.g, rest);
+      };
+      sprite.addEventListener("click", () => {
         if (me.ko) return;
         const now = performance.now();
         me.clicks = me.clicks.filter(t => now - t < 2500); me.clicks.push(now);
-        if (me.clicks.length >= 3) {                    // three quick clicks knock him out for 20 seconds
-          me.ko = true; me.clicks = []; el.classList.remove("hop"); el.classList.add("ko"); paint(me.g, FR.blink);
-          let n = 0; say("Z"); clearInterval(me.zzz);
-          me.zzz = setInterval(() => { n = (n + 1) % 3; me.bubble.textContent = "Z" + "z".repeat(n); }, 600);
-          me.koEnd = setTimeout(() => { me.wake(); say("Otra vez", 1500); }, KO_FOR * 1000);
+        if (me.clicks.length >= 3) {                    // three quick clicks: a punch, a shake, then out cold for 20 seconds
+          me.ko = true; me.clicks = [];
+          el.classList.remove("hop", "lean-l", "lean-r"); el.classList.add("hit"); document.body.classList.add("quake");
+          try { if (navigator.vibrate) navigator.vibrate([45, 35, 110]); } catch (err) {}
+          me.hitEnd = setTimeout(() => {
+            el.classList.remove("hit"); document.body.classList.remove("quake");
+            el.classList.add("ko"); paint(me.g, side ? FR.down : FR.blink); if (me.mate) paint(me.mate, STAND, MATE);
+          }, reduce ? 0 : HIT_MS);
+          me.koEnd = setTimeout(me.wake, KO_FOR * 1000);
           return;
         }
-        el.classList.remove("hop"); void el.offsetWidth; el.classList.add("hop");
-        if (me.clicks.length === 1) { say(me.line, 1600); return; }   // first click: a line about his section
-        me.said = (me.said + 1 + Math.floor(Math.random() * (SAY.length - 1))) % SAY.length;
-        say(SAY[me.said], 1300);
+        el.classList.remove("hop"); void el.offsetWidth; el.classList.add("hop");   // one click: a little hop
+        clearTimeout(me.hopEnd); me.hopEnd = setTimeout(() => el.classList.remove("hop"), 580);
       });
+      if (!reduce) {
+        const every = (ms, fn) => setInterval(() => { if (!me.ko) fn(); }, ms);
+        if (kind === "dribble") every(170, () => { me.n ^= 1; paint(me.g, me.n ? FR.kick : FR.step); });
+        if (kind === "pushup") every(620, () => { me.n ^= 1; paint(me.g, me.n ? FR.down : FR.up); });
+        if (kind === "juggle") every(425, () => { me.n ^= 1; paint(me.g, me.n ? FR.kick : STAND); });
+        if (kind === "wave") every(425, () => { me.n ^= 1; paint(me.g, me.n ? FR.wave : STAND); });
+        if (kind === "stretch") every(620, () => {
+          me.n = (me.n + 1) % STRETCH.length; const [frame, lean] = STRETCH[me.n];
+          el.classList.remove("lean-l", "lean-r"); if (lean) el.classList.add(lean); paint(me.g, FR[frame]);
+        });
+        if (kind === "pass") {                          // each swings a foot as the ball leaves him
+          const cycle = e => {
+            if (e.animationName !== "b-pass") return;
+            me.cue.forEach(clearTimeout);
+            const at = (ms, fn) => setTimeout(() => { if (!me.ko) fn(); }, ms);
+            me.cue = [at(90, () => paint(me.g, FR.kick)), at(370, () => paint(me.g, STAND)),
+                      at(1010, () => paint(me.mate, FR.step, MATE)), at(1290, () => paint(me.mate, STAND, MATE))];
+          };
+          ball.addEventListener("animationstart", cycle); ball.addEventListener("animationiteration", cycle);
+        }
+      }
       all.push(me);
     });
-    if (!reduce) {
-      setInterval(() => {                               // everyone blinks now and then
-        all.forEach(m => { if (!m.ko && !m.alt) { paint(m.g, FR.blink); setTimeout(() => { if (!m.ko && !m.alt) paint(m.g, STAND); }, 140); } });
-      }, 3400);
-      setInterval(() => {                               // the juggler kicks and the one at the contact form waves
-        all.forEach(m => {
-          if (m.ko || (m.kind !== "juggle" && m.kind !== "wave")) return;
-          m.alt = !m.alt; paint(m.g, m.alt ? FR[m.kind === "wave" ? "wave" : "kick"] : STAND);
-        });
-      }, 425);
-    }
     let on = true; try { on = localStorage.getItem("ba-mascot") !== "off"; } catch (err) {}
     function apply() {
       html.classList.toggle("no-brunito", !on); toggle.textContent = on ? "Hide Brunito" : "Show Brunito";
-      if (!on) all.forEach(m => { m.wake(); m.bubble.classList.remove("on"); });
+      if (!on) all.forEach(m => m.wake());
     }
     toggle.addEventListener("click", () => { on = !on; try { localStorage.setItem("ba-mascot", on ? "on" : "off"); } catch (err) {} apply(); });
     apply();
