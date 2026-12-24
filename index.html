@@ -382,21 +382,34 @@ a{color:inherit}
 .place{margin-top:22px;border:1px solid var(--line);border-top:2px solid var(--gold);background:var(--paper-2);padding:clamp(18px,2.6vw,30px);display:grid;gap:20px}
 .place-head{display:flex;gap:8px 18px;flex-wrap:wrap;align-items:baseline}
 .place-head h3{font-size:clamp(30px,3.6vw,46px);line-height:1}
-.place-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:clamp(18px,3vw,44px);align-items:start}
+.place-body{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(20px,3.4vw,52px);align-items:center}
 .place-body.text-only,.place-body.photos-only{grid-template-columns:1fr}
 .place-body[hidden]{display:none}
-.p-row{display:grid;gap:4px}
+.place-text{max-width:40em}
+.p-row{display:grid;gap:6px}
 .p-row + .p-row{margin-top:16px}
 .p-row .mono{color:var(--gold-text)}
-.p-row p{font-size:21px;line-height:1.35}
-.place-photos{display:flex;gap:12px;flex-wrap:wrap}
+.p-row p{font-size:clamp(19px,1.7vw,22px);line-height:1.4}
+.place-photos{display:flex;gap:12px;justify-content:flex-end;align-items:flex-start}
 .place-photos:empty,.place-text:empty{display:none}
-.place-photos figure{margin:0;display:grid;gap:6px}
-.place-photos img{display:block;height:clamp(170px,19vw,230px);width:auto;max-width:100%;object-fit:cover;padding:5px;background:var(--paper);border:1px solid var(--line);cursor:zoom-in;transition:transform .25s,border-color .25s}
+.place-photos figure{margin:0;display:grid;gap:6px;min-width:0}
+.place-photos img{display:block;width:auto;max-width:100%;object-fit:cover;padding:5px;background:var(--paper);border:1px solid var(--line);cursor:zoom-in;transition:transform .25s,border-color .25s}
+.place-photos.n1 img{height:clamp(230px,25vw,330px)}
+.place-photos.n2 img{height:clamp(210px,22vw,290px)}
+.place-photos.n3 img{height:clamp(170px,18vw,232px)}
 .place-photos img:hover{transform:translateY(-3px) rotate(-.6deg);border-color:var(--gold)}
+.place-body.photos-only .place-photos{justify-content:flex-start}
+@media (max-width:820px){
+  .place-body{grid-template-columns:1fr;align-items:start}
+  .place-photos{justify-content:flex-start}
+  .place-photos figure{flex:1 1 0}
+  .place-photos.n1 img{width:100%;height:auto}
+  .place-photos.n2 img{width:100%;height:clamp(180px,52vw,300px)}
+  .place-photos.n3 img{width:100%;height:clamp(130px,36vw,220px)}
+}
 .place.swap .place-head,.place.swap .place-body{animation:place-in .45s ease}
 @keyframes place-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-@media (max-width:820px){.place-body{grid-template-columns:1fr}}
+
 </style>
 <section class="quote"><figure class="wrap">
   <blockquote>No good story comes from things going right</blockquote>
@@ -819,7 +832,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       learned: "Santiago is a super nice and clean city. And I did not expect Chilean Spanish to be so hard to understand",
       photos: [] },
     uruguay: { where: "South America",
-      learned: "",
+      learned: "Just one day in Punta del Este, but the art and the architecture surprised me. We went to some museums and they were amazing, and the food is super good",
       photos: [
       { src: "img/uruguay-punta-del-este.jpg", w: 600, h: 800, cap: "Punta del Este", alt: "The giant stone fingers of the hand sculpture rising out of the sand in Punta del Este" }] },
     england: { where: "Europe",
@@ -946,6 +959,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         fig.append(img, cap); pPhotos.append(fig);
       });
       const hasText = pText.childElementCount > 0, hasPhotos = P.photos.length > 0;
+      pPhotos.className = "place-photos n" + Math.min(3, P.photos.length);   // photos are shown larger when there are fewer of them
       pBody.hidden = !hasText && !hasPhotos;
       pBody.classList.toggle("text-only", hasText && !hasPhotos);
       pBody.classList.toggle("photos-only", !hasText && hasPhotos);
