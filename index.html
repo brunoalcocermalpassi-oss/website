@@ -58,6 +58,7 @@ a{color:inherit}
 .quote figcaption{transition-delay:.25s}
 .quote.in blockquote,.quote.in figcaption,.no-io .quote blockquote,.no-io .quote figcaption{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.quote blockquote,.quote figcaption{opacity:1;transform:none}}
+@media (max-width:600px){.quote figcaption{padding-right:88px;line-height:1.5}}
 /* Journey ending: the line keeps going */
 .onward{position:relative;padding:26px 0 4px 34px;margin-top:clamp(20px,3vw,34px)}
 .onward::before{content:"";position:absolute;left:5px;top:-30px;height:calc(100% + 26px);width:0;border-left:1px dashed var(--gold)}
@@ -626,6 +627,11 @@ a{color:inherit}
 .lightbox figcaption{color:#EAE3D1}
 .lb-close{position:absolute;top:18px;right:18px;font:500 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#EAE3D1;background:transparent;border:1px solid #EAE3D180;padding:12px 16px;cursor:pointer}
 </style>
+<section class="quote"><figure class="wrap">
+  <blockquote>A true warrior doesn&rsquo;t need a sword</blockquote>
+  <figcaption><b>Thors</b> · Vinland Saga, Makoto Yukimura</figcaption>
+</figure></section>
+
 <section class="folio" id="play">
   <div class="wrap">
     <div class="folio-head">
@@ -666,6 +672,11 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @media (max-width:860px){.contact{grid-template-columns:1fr}}
 </style>
+<section class="quote"><figure class="wrap">
+  <blockquote>A great man doesn&rsquo;t seek to lead. He&rsquo;s called to it</blockquote>
+  <figcaption><b>Duke Leto Atreides</b> · Dune, 2021</figcaption>
+</figure></section>
+
 <section class="folio" id="contact">
   <div class="wrap contact">
     <div class="folio-head">
